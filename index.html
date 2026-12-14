@@ -7721,6 +7721,19 @@ body.role-player .pi-photo:not(.clue-bay) .art > .art-reel > img.trivia-image { 
 }
 @media (prefers-reduced-motion: reduce) { .ab-tk-run { animation-duration: 90s; } .ab-cap { transition: opacity .3s; } }
 
+/* (Dec 13, round 3) Just the show: the video and its title line, like a TV break. No tag, no countdown, no side
+   panels, no captions, no skip button; the video gets the room they left. (The breaks still end on their own.) */
+.ad-break.brk .ab-tag, .ad-break.brk .ab-count, .ad-break.brk .ab-l, .ad-break.brk .ab-r, .ad-break.brk .ab-skip { display: none !important; }
+.ad-break.brk .ab-top { justify-content: center; }
+.ad-break.brk .ab-title { margin: 0 auto; }
+.ad-break.brk .ab-screen { height: min(84vh, 1100px); }
+.ad-break.lk-ad .ab-screen { border: 0; border-radius: 6px; box-shadow: 0 30px 90px rgba(0, 0, 0, .75); }
+@media (max-aspect-ratio: 1/1) {
+  .ad-break.brk { justify-content: center; }
+  .ad-break.brk .ab-stage { flex: 0 1 auto; justify-content: center; }
+  .ad-break.brk .ab-screen { width: min(100%, calc((100svh - 110px) * 9 / 16)); max-height: calc(100svh - 110px); }
+}
+
 
 /* ============================== PLAY-ANYTIME (Dec 11): the sponsor spot's skip, the Trump Card on the results ============================== */
 .ad-break.solo .ab-skip { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 3;
