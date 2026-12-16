@@ -168,6 +168,7 @@ button{font:inherit;color:inherit}
 .alab.act{background:var(--blu);color:var(--on);border-color:var(--blu)}
 .alab.hid{visibility:hidden!important;pointer-events:none}
 .alab:hover{border-color:var(--ink)}
+.maplibregl-popup{z-index:5}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 4px 20px #0004;font:14.5px/1.45 Overpass,system-ui,sans-serif;max-width:340px}
 .maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
 .maplibregl-popup-close-button{font-size:22px;width:32px;height:32px;color:var(--mut)}
@@ -178,7 +179,7 @@ button{font:inherit;color:inherit}
 .pp .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pp .lk .btn{min-height:36px;font-size:13px;padding:0 10px}
 .maplibregl-ctrl-group{background:var(--card)}
-.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:light-dark(none,invert(1))}
+.dk .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
 .maplibregl-ctrl-attrib{font-size:11px}
 
 /* timeline */
@@ -213,6 +214,59 @@ button{font:inherit;color:inherit}
 .bd .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bd .opts{max-width:460px;margin:8px 0}
 @media(max-width:600px){.bd{padding-left:0}.stops{background-position:57px 0}.stop>summary{grid-template-columns:50px 18px minmax(0,1fr) auto;gap:8px}.tm{font-size:13.5px}}
+/* customize */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.tin{min-height:38px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 10px;width:100%}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sub2{font-size:13px;font-weight:800;color:var(--mut);margin:14px 0 6px}
+.pl select.mn{grid-column:auto;width:auto;min-height:26px;margin:0 1px;padding:0 4px;font-size:12.5px;display:inline-block;border-radius:6px;font-weight:600}
+.pl.mine .no{background:#c2185b}
+.pl input.mname{border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:1px 4px;margin-left:-5px;width:100%}
+.pl input.mname:hover,.pl input.mname:focus{border-color:var(--ln);background:var(--card)}
+.pl .past,.pl.past b{color:var(--mut)}
+.pin.mine i{background:#c2185b;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:18px;height:18px}
+.pin.mine:hover i{transform:rotate(-45deg) scale(1.2)}
+.pin.me i{background:#1557d0;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 3px #fff,0 0 0 8px #1557d055}
+.dot.mine{background:#c2185b;border:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:14px;height:14px}
+.tg.mine{background:#c2185b}
+.pin.off{display:none!important}
+#map.adding .maplibregl-canvas{cursor:crosshair!important}
+.mtools .btn[aria-pressed=true]{background:#c2185b;border-color:#c2185b;color:#fff}
+.lyr{position:absolute;top:54px;left:10px;z-index:4;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px 12px;box-shadow:0 4px 20px #0003;display:none;min-width:230px;max-height:calc(100% - 70px);overflow:auto}
+.lyr.on{display:block}
+@media(max-width:600px){.lyr{top:100px}}
+.lyr b{display:block;font-size:12.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 2px}
+.lyr label{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;min-height:34px;cursor:pointer}
+.lyr input{width:18px;height:18px;accent-color:var(--blu)}
+.lyr .seg{box-shadow:none;margin-top:4px}
+.wxr{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--ln);font-size:14px;align-items:baseline}
+.wxr:first-child{border-top:0}
+.wxr .t{font-weight:800;font-variant-numeric:tabular-nums;font-size:13.5px}
+.wxr .n{font-weight:700;line-height:1.25}
+.wxr .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wxr .c{grid-column:2/4;font-size:12.5px;color:var(--mut);margin-top:-2px}
+.wxl{font-size:14px}
+.wxs{margin-bottom:8px}
+.livebar{margin-top:14px;background:#0b6e3d;border-radius:10px;padding:10px 12px;font-size:14px;color:#fff}
+.livebar b{display:block;font-size:15.5px}
+.livebar button{background:none;border:0;color:#fff;text-decoration:underline;font-weight:700;padding:0;margin-right:14px;cursor:pointer;font-size:13.5px}
+.stop.past>summary{opacity:.5}
+.gl .btn{flex:1 1 auto}
+#print{display:none}
+@media print{
+ body{background:#fff;color:#000;font-size:12pt}
+ .app,.tl,footer{display:none!important}
+ #print{display:block;padding:0 6mm}
+ #print h1{font-size:20pt;margin:0 0 2pt}
+ #print .meta{color:#444;margin:0 0 10pt}
+ #print table{width:100%;border-collapse:collapse}
+ #print th,#print td{text-align:left;vertical-align:top;padding:5pt 6pt;border-bottom:1px solid #ccc;font-size:10.5pt}
+ #print th{font-size:9pt;text-transform:uppercase;color:#555}
+ #print td.t{white-space:nowrap;font-weight:700}
+ #print .foot{margin-top:12pt;font-size:9pt;color:#555;word-break:break-all}
+}
 footer{padding:20px 20px 40px;color:var(--mut);font-size:13.5px;max-width:1100px}
 footer p{max-width:85ch;margin:0 0 8px}
 </style>
@@ -227,12 +281,13 @@ footer p{max-width:85ch;margin:0 0 8px}
 <p>Pick a route, then make each call along the way. The map, miles, times, tolls and work zones update with every choice. Tap any line on the map to switch to it.</p>
 <div class="kpis" aria-live="polite">
 <div><b id="kMi">–</b><span>miles</span></div>
-<div><b id="kT">–</b><span>driving, no traffic</span></div>
+<div><b id="kT">–</b><span id="kTL">driving, typical traffic</span></div>
 <div><b id="kArr">–</b><span id="kArrL">arrival</span></div>
 <div class="g"><b id="kD">–</b><span>decision points</span></div>
 <div class="o"><b id="kW">–</b><span>work zones</span></div>
 <div class="p"><b id="kTo">–</b><span>toll points</span></div>
 </div>
+<div class="livebar" id="livebar" hidden></div>
 </header>
 <aside class="panel" aria-label="Route choices">
 <h2>Route</h2>
@@ -241,23 +296,43 @@ footer p{max-width:85ch;margin:0 0 8px}
 
 <h2>Leave NYC</h2>
 <div class="chips" id="dep"></div>
-<label class="sw"><input type="checkbox" id="brk" checked> Include stop time (about 2 hours)</label>
+<div class="row" style="margin-top:8px"><label class="fld" style="flex:0 0 150px">Or set an exact time<input class="tin" type="time" id="depT" step="300"></label></div>
+<p class="sub2">Traffic padding</p>
+<div class="chips" id="pad"></div>
+<label class="sw"><input type="checkbox" id="brk" checked> <span id="brkL">Include stop time</span></label>
 <div class="stat" id="elStat"><b id="elH"></b><span id="elD"></span></div>
 <div class="stat" id="dkStat"><b id="dkH"></b><span id="dkD"></span></div>
 
 <h2>Your stops</h2>
-<p class="hint">Big, well-lit exits with reliable food, 24-hour gas and clean restrooms. Pick a different exit for any stop and the times update.</p>
+<p class="hint">Big, well-lit exits with reliable food, 24-hour gas and clean restrooms. Pick a different exit or change how long you stay, and the times update.</p>
 <div id="plan"></div>
+<div id="mine"></div>
+<div class="gl"><button class="btn" type="button" data-add>+ Add your own stop on the map</button></div>
 <h2>Add an activity</h2>
 <p class="hint">Hikes, views and landmarks you can do with the dog, timed against Saturday’s sunset. Adding one pushes every later time back.</p>
 <div class="chips acf" id="acf"></div>
 <div id="acts"></div>
+
+<h2>Weather on the drive</h2>
+<p class="hint">The forecast for the hour you’d reach each stop, from Open-Meteo. It updates every time you open the page.</p>
+<div id="wx"></div>
+
+<h2>Gas and cost</h2>
+<p class="hint">Set these for your car. They’re saved on this device.</p>
+<div class="grid2"><label class="fld">Miles per gallon<input class="tin" type="number" id="mpg" min="5" max="150" step="1" inputmode="decimal"></label><label class="fld">Gas price ($/gal)<input class="tin" type="number" id="ppg" min="1" max="10" step="0.05" inputmode="decimal"></label><label class="fld">Range on a full tank (mi)<input class="tin" type="number" id="rng" min="50" max="1000" step="10" inputmode="numeric"></label><label class="fld">People splitting gas<input class="tin" type="number" id="ppl" min="1" max="12" step="1" inputmode="numeric"></label></div>
+<div id="fuel"></div>
 <h2>Decision points</h2>
 <div class="decs" id="decs"></div>
 <p class="lanes"><strong>Same road, lane choices:</strong> the Turnpike car and truck lanes, the Express Toll Lanes at White Marsh and the 95 Express Lanes at Springfield all follow the line you picked. Their pins explain when to use them.</p>
 
 <h2>Take it with you</h2>
-<div class="gl"><a class="btn pri" id="gLink" target="_blank" rel="noopener">Open this route in Google Maps</a><button class="btn" type="button" id="share">Copy link to this route</button></div>
+<div class="gl"><a class="btn pri" id="gLink2" target="_blank" rel="noopener">Google Maps with your stops</a><a class="btn" id="gLink" target="_blank" rel="noopener">Route only</a></div>
+<div class="gl"><button class="btn" type="button" id="share">Share this plan</button><button class="btn" type="button" id="copyTxt">Copy itinerary as text</button></div>
+<div class="gl"><button class="btn" type="button" id="ics">Add to calendar</button><button class="btn" type="button" id="prt">Print itinerary</button></div>
+<p class="hint" style="margin-top:10px">The link keeps your route, times, stops and activities, so everyone sees the same plan.</p>
+<h2>On the day</h2>
+<div class="gl"><button class="btn pri" type="button" data-live>Update times from where we are</button></div>
+<p class="hint" style="margin-top:10px">Uses your phone’s location to find you on the route and re-time everything ahead.</p>
 </aside>
 
 <div class="mapwrap">
@@ -265,7 +340,11 @@ footer p{max-width:85ch;margin:0 0 8px}
 <div class="mtools">
 <div class="seg" role="group" aria-label="Map style"><button type="button" data-bm="map" aria-pressed="true">Map</button><button type="button" data-bm="sat" aria-pressed="false">Satellite</button></div>
 <button class="btn" type="button" id="fit">Whole route</button>
+<button class="btn" type="button" id="lyrB" aria-expanded="false" aria-controls="lyr">Layers</button>
+<button class="btn" type="button" data-add aria-pressed="false">+ Stop</button>
+<button class="btn" type="button" data-live>Where are we?</button>
 </div>
+<div class="lyr" id="lyr" role="dialog" aria-label="Map layers"></div>
 <div class="legend"><span><i class="l"></i>Your route</span><span><i class="a"></i>Other options (tap to switch)</span></div>
 <div class="toast" id="toast" role="status"></div>
 </div>
@@ -278,9 +357,12 @@ footer p{max-width:85ch;margin:0 0 8px}
 <div id="list"></div>
 </section>
 
+<section id="print" aria-hidden="true"></section>
+
 <footer class="w">
 <p>Road lines come from OpenStreetMap routing and follow the actual roads. Miles are measured along the line you pick. Drive times are no-traffic estimates scaled to match Google’s typical NYC to North Charleston time of about 12 hours, so treat differences of a few minutes between options as a tie and follow your app on the day.</p>
 <p>Conditions come from NJ Turnpike Authority, DRBA, DelDOT, MDTA, VDOT, 95 Express Lanes, NCDOT and SCDOT pages, checked December 14, 2026. The Express Lanes check uses the standard Saturday schedule: southbound until 2 PM, then closed until 4 PM while they switch. Holiday schedules can change, so check expresslanes.com before you go.</p>
+<p>Weather from Open-Meteo. Gas cost is an estimate and leaves out tolls.</p>
 <p>Map data © OpenStreetMap contributors. Map tiles by OpenFreeMap. Satellite imagery by Esri.</p>
 </footer>
 
@@ -344,15 +426,40 @@ function implied(k){
 const optName=(d,o)=>DEC.find(x=>x.id===d).o.find(x=>x[0]===o)[1];
 
 /* ---------- state ---------- */
-let ch={...DEF},dep=540,brk=true,flt='all';
+let ch={...DEF},dep=540,brk=true,flt='all',pad=0;
 const DEPS=[360,420,480,540,600,660,720];
 const acts=new Set();
-(function readHash(){const h=new URLSearchParams(location.hash.slice(1));for(const d of DEC){const v=h.get(d.id);if(v&&d.o.some(o=>o[0]===v))ch[d.id]=v}for(const sl of [1,2,3,4]){const v=h.get('s'+sl);if(v&&DATA.stops.some(s=>s.id===v&&s.sl===sl))pick[sl]=v;if(v==='none')pick[sl]='none'}const ac=h.get('act');if(ac)ac.split(',').forEach(a=>{if(DATA.stops.some(s=>s.id===a&&s.dur))acts.add(a)});const dv=+h.get('dep');if(DEPS.includes(dv))dep=dv;if(h.get('brk')==='0')brk=false})();
+let pick={};
+const SMIN0={1:20,2:45,3:40,4:20},smin={...SMIN0};
+const mine=[];let live=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=t=>String(t||'').replace(/[~|<>]/g,'').trim().slice(0,40);
+let prefs={};try{prefs=JSON.parse(localStorage.getItem('rtPrefs')||'{}')||{}}catch{}
+prefs.lay=prefs.lay||{};prefs.theme=prefs.theme||'auto';prefs.car={mpg:28,ppg:3.1,rng:350,ppl:2,...(prefs.car||{})};
+const savePrefs=()=>{try{localStorage.setItem('rtPrefs',JSON.stringify(prefs))}catch{}};
+(function readHash(){const h=new URLSearchParams(location.hash.slice(1));
+ for(const d of DEC){const v=h.get(d.id);if(v&&d.o.some(o=>o[0]===v))ch[d.id]=v}
+ for(const sl of [1,2,3,4]){const v=h.get('s'+sl);if(v&&DATA.stops.some(s=>s.id===v&&s.sl===sl))pick[sl]=v;if(v==='none')pick[sl]='none';const mv=+h.get('m'+sl);if(mv>=0&&mv<=240&&h.has('m'+sl))smin[sl]=Math.round(mv/5)*5}
+ const ac=h.get('act');if(ac)ac.split(',').forEach(a=>{if(DATA.stops.some(s=>s.id===a&&s.dur))acts.add(a)});
+ const dv=+h.get('dep');if(h.has('dep')&&dv>=0&&dv<1440)dep=Math.round(dv/5)*5;if(h.get('brk')==='0')brk=false;
+ const tr=+h.get('tr');if(tr>0&&tr<=100)pad=tr;
+ const my=h.get('my');if(my)my.split('|').slice(0,12).forEach((x,i)=>{const [n,la,lo,mn]=x.split('~');if(isFinite(+la)&&isFinite(+lo)&&+la>30&&+la<42&&+lo>-82&&+lo<-72)mine.push({id:'c'+(i+1),n:clean(n)||'My stop',lat:+la,lon:+lo,min:Math.min(240,Math.max(0,Math.round((+mn||20)/5)*5))})});
+})();
 
 /* ---------- route model ---------- */
 const SLOT={1:{n:'Coffee, gas and restrooms',min:20},2:{n:'Lunch and gas',min:45},3:{n:'Dinner and gas',min:40},4:{n:'Last gas before home',min:20}};
-let pick={};
+const MINS=[0,5,10,15,20,25,30,40,45,50,60,75,90,120];
+const minOpts=v=>(MINS.includes(v)?MINS:[...MINS,v].sort((a,b)=>a-b)).map(x=>`<option value="${x}" ${x===v?'selected':''}>${x} min</option>`).join('');
 let R=null;
+/* ---------- geometry ---------- */
+function hav(a,b){const kx=Math.cos((a[1]+b[1])/2*Math.PI/180)*111320;return Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*110540)}
+for(const k in SEG){const c=SEG[k].c,cum=[0];for(let i=1;i<c.length;i++)cum.push(cum[i-1]+hav(c[i-1],c[i]));SEG[k].cum=cum;SEG[k].len=cum[cum.length-1]||1}
+function proj(k,pt){const S=SEG[k],c=S.c,kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540;let b={d:1e18,f:0,pt:c[0]};
+ for(let i=0;i<c.length-1;i++){const ax=(c[i][0]-pt[0])*kx,ay=(c[i][1]-pt[1])*ky,dx=(c[i+1][0]-c[i][0])*kx,dy=(c[i+1][1]-c[i][1])*ky,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0,d=Math.hypot(ax+t*dx,ay+t*dy);
+  if(d<b.d)b={d,f:(S.cum[i]+t*(S.cum[i+1]-S.cum[i]))/S.len,pt:[c[i][0]+t*(c[i+1][0]-c[i][0]),c[i][1]+t*(c[i+1][1]-c[i][1])]}}
+ return b}
+function locate(pt,keys,off){let b=null;for(const k of keys){const p=proj(k,pt);if(!b||p.d<b.d)b={...p,k}}b.m=off[b.k].mi+b.f*SEG[b.k].mi;b.tt=off[b.k].t+b.f*SEG[b.k].t;return b}
+function ptAt(k,f){const S=SEG[k],t=f*S.len;let i=1;while(i<S.c.length-1&&S.cum[i]<t)i++;const a=S.c[i-1],b=S.c[i],g=S.cum[i]-S.cum[i-1],u=g?Math.min(1,Math.max(0,(t-S.cum[i-1])/g)):0;return[a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])]}
 function compute(){
  const keys=segsFor(ch),off={};let mi=0,t=0;
  for(const k of keys){off[k]={mi,t};mi+=SEG[k].mi;t+=SEG[k].t}
@@ -360,24 +467,34 @@ function compute(){
  for(const s of DATA.stops){
   const o=s.on.find(o=>off[o[0]]);if(!o)continue;
   const sg=SEG[o[0]],m=off[o[0]].mi+o[1],tt=off[o[0]].t+(sg.mi?o[1]/sg.mi*sg.t:0);
-  stops.push({...s,m,tt,ll:[o[2],o[3]]});
+  stops.push({...s,m,tt,ll:[o[2],o[3]],seg:o[0],f:sg.mi?o[1]/sg.mi:0});
  }
+ const my=[];
+ for(const c of mine){const p=locate([c.lon,c.lat],keys,off);c.d=p.d;if(p.d>8000)continue;
+  const x={id:c.id,n:esc(c.n),k:['mine'],ll:[p.pt[1],p.pt[0]],m:p.m,tt:p.tt,seg:p.k,f:p.f,min:c.min,z:14,q:p.pt[1].toFixed(5)+','+p.pt[0].toFixed(5),sum:'A stop you added. Drag its pin on the map to move it, or change the name and time here.'};stops.push(x);my.push(x)}
  stops.sort((a,b)=>a.m-b.m);
+ let lst='NY';for(const x of stops){if(x.st)lst=x.st;else x.st=lst}
  const plan=[];
  for(const sl of [1,2,3,4]){const c=stops.filter(s=>s.sl===sl);if(!c.length||pick[sl]==='none')continue;const p=c.find(s=>s.id===pick[sl])||c.slice().sort((a,b)=>a.d-b.d)[0];plan.push(p)}
  const act=stops.filter(s=>s.dur&&acts.has(s.id));
  plan.sort((a,b)=>a.m-b.m);
- R={keys,mi,t,stops,plan,act};
+ R={keys,off,mi,t,stops,plan,act,mine:my.sort((a,b)=>a.m-b.m)};
 }
-const fmt=x=>{x=Math.round(x/5)*5;let h=Math.floor(x/60)%24,mm=x%60;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap};
+const fmt=x=>{x=((Math.round(x/5)*5)%1440+1440)%1440;let h=Math.floor(x/60)%24,mm=x%60;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap};
 const dur=m=>{m=Math.round(m/5)*5;if(m<60)return m+' min';return Math.floor(m/60)+'h'+(m%60?' '+String(m%60).padStart(2,'0')+'m':'')};
-const eta=s=>dep+s.tt+(brk?R.plan.filter(p=>p.m<s.m-0.01).reduce((a,p)=>a+SLOT[p.sl].min,0):0)+R.act.filter(a=>a.m<s.m-0.01).reduce((x,a)=>x+a.dur,0);
+const fac=()=>1+pad/100;
+function pauses(a,b){let x=0;const inR=p=>p.m>a+0.01&&p.m<b-0.01;if(brk){for(const p of R.plan)if(inR(p))x+=smin[p.sl];for(const p of R.mine)if(inR(p))x+=p.min}for(const p of R.act)if(inR(p))x+=p.dur;return x}
+const passed=s=>!!live&&s.m<live.m-0.3;
+const eta=s=>live?(s.m>=live.m?live.now+(s.tt-live.tt)*fac()+pauses(live.m,s.m):live.now-(live.tt-s.tt)*fac()):dep+s.tt*fac()+pauses(-1,s.m);
+const stay=s=>s.dur?s.dur:s.k[0]==='mine'?(brk?s.min:0):(isPlan(s)&&brk?smin[s.sl]:0);
 const has=(s,k)=>s.k.includes(k)||(s.b||[]).includes(k)||(k==='dog'&&!!s.dog);
 
 /* ---------- panel ---------- */
 const deps=DEPS;
 $('#dep').innerHTML=deps.map(d=>`<button class="chip" type="button" data-d="${d}">${fmt(d).replace(':00','')}</button>`).join('');
 $('#brk').checked=brk;
+const PADS=[[0,'Typical'],[10,'+10%'],[20,'+20% holiday'],[35,'+35% heavy']];
+$('#pad').innerHTML=PADS.map(([v,n])=>`<button class="chip" type="button" data-pad="${v}">${n}</button>`).join('');
 const sign=(v,u)=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v))+' '+u;
 function optHTML(d,inPopup){
  const dd=DEC.find(x=>x.id===d);const base=totals(ch);
@@ -404,9 +521,9 @@ let prevK={};
 function setK(id,v){const el=$(id);if(el.textContent!==String(v)){el.textContent=v;if(prevK[id]!==undefined){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),600)}prevK[id]=v}}
 function renderSummary(){
  const end=R.stops[R.stops.length-1];
- setK('#kMi',Math.round(R.mi));setK('#kT',dur(R.t));setK('#kArr','~'+fmt(eta(end)));
+ setK('#kMi',Math.round(R.mi));setK('#kT',dur(R.t*fac()));$('#kTL').textContent=pad?`driving, +${pad}% for traffic`:'driving, typical traffic';setK('#kArr','~'+fmt(eta(end)));
  setK('#kD',R.stops.filter(s=>has(s,'decision')).length);setK('#kW',R.stops.filter(s=>has(s,'work')).length);setK('#kTo',R.stops.filter(s=>has(s,'toll')).length);
- $('#kArrL').textContent='arrive, leaving '+fmt(dep).replace(':00','');
+ $('#kArrL').textContent=live?'arrive, from where you are now':'arrive, leaving '+fmt(dep).replace(':00','');
  // express lanes
  const sp=R.stops.find(s=>s.id==='spr'),el=$('#elStat');
  let h,c,d;
@@ -420,17 +537,24 @@ function renderSummary(){
  const dk=R.stops.find(s=>eta(s)>=1020&&(!has(s,'food')||isPlan(s))&&(!s.dur||R.act.includes(s)));
  $('#dkH').textContent=dk?'Dark by '+dk.n.split(':')[0].split(' (')[0]:'You arrive before dark';
  $('#dkD').textContent=dk?'Sunset is about 5 PM, so the rest of the drive is after dark.':'Sunset is about 5 PM.';
- // google link
- const W=[];const L=id=>{const s=DATA.stops.find(x=>x.id===id);return s.ll[0]+','+s.ll[1]};
- if(ch.cross==='holland')W.push('Holland Tunnel');if(ch.cross==='gwb')W.push('George Washington Bridge');if(ch.cross==='verrazzano')W.push('Verrazzano-Narrows Bridge');
- if(ch.nj==='i295')W.push(L('i295nj'));
- if(ch.route==='bypass')W.push('Chesapeake Bay Bridge, MD','Harry W. Nice Memorial Bridge');
- else{if(ch.harbor==='ht')W.push(L('ht'));if(ch.harbor==='w695')W.push(L('w695'));W.push(ch.dc==='belt'?L('wwb'):L('fsb'))}
- if(ch.ric==='i295')W.push(L('r295'));if(ch.fay==='i295')W.push(L('f295'));if(ch.flo==='us52')W.push(L('kgt'));
- $('#gLink').href=gdir(ORIG,HOME,W);
- const hs=new URLSearchParams();for(const d of DEC)if(ch[d.id]!==DEF[d.id])hs.set(d.id,ch[d.id]);if(dep!==540)hs.set('dep',dep);if(!brk)hs.set('brk','0');for(const sl in pick)if(pick[sl])hs.set('s'+sl,pick[sl]);if(acts.size)hs.set('act',[...acts].join(','));
+ // google links
+ const W=[];const L=id=>{const x=R.stops.find(q=>q.id===id)||DATA.stops.find(q=>q.id===id);W.push({m:x.m||0,v:x.ll[0]+','+x.ll[1]})};
+ if(ch.cross==='holland')W.push({m:1,v:'Holland Tunnel'});if(ch.cross==='gwb')W.push({m:1,v:'George Washington Bridge'});if(ch.cross==='verrazzano')W.push({m:1,v:'Verrazzano-Narrows Bridge'});
+ if(ch.nj==='i295')L('i295nj');
+ if(ch.route==='bypass'){W.push({m:(R.stops.find(q=>q.id==='bay')||{}).m||200,v:'Chesapeake Bay Bridge, MD'});W.push({m:(R.stops.find(q=>q.id==='nice')||{}).m||250,v:'Harry W. Nice Memorial Bridge'})}
+ else{if(ch.harbor==='ht')L('ht');if(ch.harbor==='w695')L('w695');L(ch.dc==='belt'?'wwb':'fsb')}
+ if(ch.ric==='i295')L('r295');if(ch.fay==='i295')L('f295');if(ch.flo==='us52')L('kgt');
+ W.sort((a,b)=>a.m-b.m);
+ $('#gLink').href=gdir(ORIG,HOME,W.map(x=>x.v));
+ const SW=[...R.plan,...R.act,...R.mine].map(x=>({m:x.m,v:x.dur?x.ll[0]+','+x.ll[1]:(x.k[0]==='mine'?x.q:x.ll[0]+','+x.ll[1]),stop:1}));
+ const all=[...SW];for(const w of W)if(all.length<9)all.push(w);all.sort((a,b)=>a.m-b.m);
+ $('#gLink2').href=gdir(ORIG,HOME,all.slice(0,9).map(x=>x.v));
+ const hs=new URLSearchParams();for(const d of DEC)if(ch[d.id]!==DEF[d.id])hs.set(d.id,ch[d.id]);if(dep!==540)hs.set('dep',dep);if(!brk)hs.set('brk','0');for(const sl in pick)if(pick[sl])hs.set('s'+sl,pick[sl]);if(acts.size)hs.set('act',[...acts].join(','));if(pad)hs.set('tr',pad);for(const sl in smin)if(smin[sl]!==SMIN0[sl])hs.set('m'+sl,smin[sl]);if(mine.length)hs.set('my',mine.map(c=>[c.n,c.lat.toFixed(5),c.lon.toFixed(5),c.min].join('~')).join('|'));
  history.replaceState(null,'',hs.toString()?'#'+hs:location.pathname+location.search);
  $$('#dep .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===dep));
+ $$('#pad .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pad===pad));
+ const hh=Math.floor(dep/60)%24,mm=dep%60;$('#depT').value=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+ const st=R.plan.reduce((a,p)=>a+smin[p.sl],0)+R.mine.reduce((a,p)=>a+p.min,0);$('#brkL').textContent=`Include stop time (${dur(st)} at your stops)`;
 }
 let elText='';
 
@@ -441,14 +565,19 @@ const isPlan=s=>R.plan.includes(s);
 function renderPlan(){
  let n=0;
  $('#plan').innerHTML=[1,2,3,4].map(sl=>{const alts=R.stops.filter(s=>s.sl===sl);if(!alts.length)return'';const p=R.plan.find(x=>x.sl===sl);if(p)n++;
-  const opts=alts.map(a=>`<option value="${a.id}" ${a===p?'selected':''}>${a.n}${xtra(a)} · ${fmt(eta(a))}</option>`).join('')+`<option value="none" ${p?'':'selected'}>Skip this stop</option>`;
-  return `<div class="pl ${p?'':'skip'}"><span class="no">${p?n:'–'}</span><div><div class="top"><b>${p?p.n:'Skipped: '+SLOT[sl].n.toLowerCase()}</b><span>${p?fmt(eta(p)):''}</span></div><div class="kd">${p?`${SLOT[sl].n} · about ${SLOT[sl].min} min · mile ${Math.round(p.m)}`:'No time added for this stop'}</div>${p?tagsHTML(p):''}</div>
+  const opts=alts.map(a=>`<option value="${a.id}" ${a===p?'selected':''}>${a.n}${xtra(a)} · ${passed(a)?'passed':fmt(eta(a))}</option>`).join('')+`<option value="none" ${p?'':'selected'}>Skip this stop</option>`;
+  return `<div class="pl ${p?'':'skip'}"><span class="no">${p?n:'–'}</span><div><div class="top"><b>${p?p.n:'Skipped: '+SLOT[sl].n.toLowerCase()}</b><span class="${p&&passed(p)?'past':''}">${p?(passed(p)?'passed':fmt(eta(p))):''}</span></div><div class="kd">${p?`${SLOT[sl].n} · <select class="mn" data-smin="${sl}" aria-label="Minutes at stop ${n}">${minOpts(smin[sl])}</select> · mile ${Math.round(p.m)}`:'No time added for this stop'}</div>${p?tagsHTML(p):''}</div>
   <select data-slot="${sl}" aria-label="Choose stop for ${SLOT[sl].n}">${opts}</select>
   ${p?`<div class="go"><button type="button" data-go="${p.id}">Show on map</button><a href="${gq(p.q)}" target="_blank" rel="noopener">Open in Google Maps</a></div>`:''}</div>`}).join('');
 }
+function renderMine(){
+ $('#mine').innerHTML=(mine.length?'<p class="sub2">Your own stops</p>':'')+mine.map(c=>{const r=R.mine.find(x=>x.id===c.id);
+  return `<div class="pl mine"><span class="no">+</span><div><div class="top"><input class="mname" data-mname="${c.id}" value="${esc(c.n)}" maxlength="40" aria-label="Name of your stop"><span class="${r&&passed(r)?'past':''}">${r?(passed(r)?'passed':fmt(eta(r))):''}</span></div><div class="kd">${r?`Your stop · <select class="mn" data-mmin="${c.id}" aria-label="Minutes at ${esc(c.n)}">${minOpts(c.min)}</select> · mile ${Math.round(r.m)}`:'Not on the route you picked right now. Switch back, or remove it and add it again.'}</div></div>
+  <div class="go">${r?`<button type="button" data-go="${c.id}">Show on map</button>`:''}<button type="button" data-mdel="${c.id}">Remove</button></div></div>`}).join('');
+}
 const B={wawa:'Wawa',sheetz:'Sheetz',cfa:'Chick-fil-A',sbux:'Starbucks',qt:'QuikTrip',bucees:'Buc-ee\'s'};
 const xtra=a=>{const t=(a.b||[]).filter(x=>B[x]).map(x=>B[x]);if(a.dog)t.push('dog area');return t.length?' ('+t.join(', ')+')':''};
-function tagsHTML(s){const t=s.k.filter(k=>T[k]).map(k=>`<b class="tg ${k}">${T[k]}</b>`).concat((s.b||[]).filter(x=>B[x]).map(x=>`<b class="tg br ${x}">${B[x]}</b>`));if(s.dog)t.push('<b class="tg dog">Dog-friendly</b>');if(s.dur)t.push(`<b class="tg act">Activity · ${dur(s.dur)}</b>`);return t.length?`<span class="tags">${t.join('')}</span>`:''}
+function tagsHTML(s){const t=s.k.filter(k=>T[k]).map(k=>`<b class="tg ${k}">${T[k]}</b>`).concat((s.b||[]).filter(x=>B[x]).map(x=>`<b class="tg br ${x}">${B[x]}</b>`));if(s.dog)t.push('<b class="tg dog">Dog-friendly</b>');if(s.dur)t.push(`<b class="tg act">Activity · ${dur(s.dur)}</b>`);if(s.k[0]==='mine')t.push(`<b class="tg mine">${dur(s.min)}</b>`);return t.length?`<span class="tags">${t.join('')}</span>`:''}
 const needOK=s=>Object.entries(s.need||{}).every(([k,v])=>ch[k]===v);
 const needTxt=s=>{const e=Object.entries(s.need||{});return e.length?'the '+optName(...e[e.length-1])+' route':''};
 function gold(s){
@@ -487,14 +616,16 @@ function renderActs(){
 }
 
 /* ---------- timeline ---------- */
-const T={decision:'Decision',work:'Work zone',toll:'Toll'};
+const T={decision:'Decision',work:'Work zone',toll:'Toll',mine:'Your stop'};
 const SN={NY:'New York',NJ:'New Jersey',DE:'Delaware',MD:'Maryland',DC:'Washington, DC',VA:'Virginia',NC:'North Carolina',SC:'South Carolina'};
 function detailHTML(s){
  const dd=s.dec&&DEC.find(d=>d.id===s.dec);
  let h=`<p>${s.sum}</p>`;
  if(s.dog)h+=`<p class="dogp"><strong>Dog:</strong> ${s.dog}</p>`;
  if(s.dur)h+=actHTML(s);
- if(has(s,'food'))h+=isPlan(s)?`<p><strong>Your stop ${pno(s)}:</strong> ${SLOT[s.sl].n.toLowerCase()}, about ${SLOT[s.sl].min} min.</p>`:`<p><button class="btn" type="button" data-pick="${s.id}">Make this stop ${R.plan.findIndex(p=>p.sl===s.sl)+1} (${SLOT[s.sl].n.toLowerCase()})</button></p>`;
+ const w=wxFor(s);if(w)h+=`<p class="wxl"><strong>Forecast at ${fmt(eta(s))}:</strong> ${wxTxt(w)}</p>`;
+ if(s.k[0]==='mine'){const c=mine.find(x=>x.id===s.id);if(c)h+=`<div class="grid2"><label class="fld">Name<input class="tin" data-mname="${c.id}" value="${esc(c.n)}" maxlength="40"></label><label class="fld">How long<select class="tin" data-mmin="${c.id}">${minOpts(c.min)}</select></label></div><p style="margin-top:8px"><button class="btn" type="button" data-mdel="${c.id}">Remove this stop</button></p>`}
+ if(has(s,'food'))h+=isPlan(s)?`<p><strong>Your stop ${pno(s)}:</strong> ${SLOT[s.sl].n.toLowerCase()}, about ${smin[s.sl]} min.</p>`:`<p><button class="btn" type="button" data-pick="${s.id}">Make this stop ${R.plan.findIndex(p=>p.sl===s.sl)+1} (${SLOT[s.sl].n.toLowerCase()})</button></p>`;
  if(s.lane)h+=`<p><strong>Lane choice:</strong> ${s.lane==='EXPRESS'?elText+' Check expresslanes.com for holiday changes.':s.lane}</p>`;
  if(dd&&!(dd.need&&Object.entries(dd.need).some(([k,v])=>ch[k]!==v)))h+=`<p><strong>Your call:</strong></p>`+optHTML(dd.id);
  return h;
@@ -505,8 +636,8 @@ function renderList(){
  const vis=R.stops.filter(s=>(flt==='all'&&(!has(s,'food')||isPlan(s))&&(!s.dur||R.act.includes(s)))||has(s,flt)||has(s,'start')||has(s,'end'));
  const groups=[];for(const s of vis){const g=groups[groups.length-1];if(g&&g.st===s.st)g.s.push(s);else groups.push({st:s.st,s:[s]})}
  $('#list').innerHTML=groups.map(g=>`<section class="st"><h3>${SN[g.st]||g.st}<small>mi ${Math.round(g.s[0].m)}</small></h3><div class="stops">${g.s.map(s=>{const e=eta(s);
-  return `<details class="stop ${isPlan(s)?'isplan':''}" data-id="${s.id}" ${open.has(s.id)?'open':''}><summary><span class="tm ${e>=1020?'dk':''}">${fmt(e)}<small>after dark</small></span><i class="dot ${s.k[0]} ${isPlan(s)?'plan':''}">${isPlan(s)?pno(s):''}</i><span class="snm">${s.n}${tagsHTML(s)}</span><span class="mi">mi ${Math.round(s.m)}</span></summary><div class="bd">${detailHTML(s)}<div class="lk">${links(s,true)}</div></div></details>`}).join('')}</div></section>`).join('');
- $('#tlsub').textContent=`${R.stops.filter(s=>!has(s,'food')||isPlan(s)).length} points on the route you picked, including your ${R.plan.length} stops, ${Math.round(R.mi)} miles. Times assume you leave at ${fmt(dep)}${brk?' and spend about '+dur(R.plan.reduce((a,p)=>a+SLOT[p.sl].min,0))+' at your stops':' with no stop time'}${R.act.length?', plus '+dur(R.act.reduce((a,x)=>a+x.dur,0))+' for '+(R.act.length>1?'your activities':'your activity'):''}. Tap Food & gas, Wawa or Dog-friendly to see every option.`;
+  return `<details class="stop ${isPlan(s)?'isplan':''} ${passed(s)?'past':''}" data-id="${s.id}" ${open.has(s.id)?'open':''}><summary>${passed(s)?'<span class="tm">passed</span>':`<span class="tm ${e>=1020?'dk':''}">${fmt(e)}<small>after dark</small></span>`}<i class="dot ${s.k[0]} ${isPlan(s)?'plan':''}">${isPlan(s)?pno(s):''}</i><span class="snm">${s.n}${tagsHTML(s)}</span><span class="mi">mi ${Math.round(s.m)}</span></summary><div class="bd">${detailHTML(s)}<div class="lk">${links(s,true)}</div></div></details>`}).join('')}</div></section>`).join('');
+ $('#tlsub').textContent=`${R.stops.filter(s=>!has(s,'food')||isPlan(s)).length} points on the route you picked, including your ${R.plan.length} stops, ${Math.round(R.mi)} miles. Times assume ${live?'you’re near mile '+Math.round(live.m)+' now':'you leave at '+fmt(dep)}${pad?' with '+pad+'% extra for traffic':''}${brk?' and spend about '+dur(R.plan.reduce((a,p)=>a+smin[p.sl],0)+R.mine.reduce((a,p)=>a+p.min,0))+' at your stops':' with no stop time'}${R.act.length?', plus '+dur(R.act.reduce((a,x)=>a+x.dur,0))+' for '+(R.act.length>1?'your activities':'your activity'):''}. Tap Food & gas, Wawa or Dog-friendly to see every option.`;
 }
 const fl=[['all','All'],['food','Food & gas'],['wawa','Wawa'],['sbux','Starbucks'],['cfa','Chick-fil-A'],['dog','Dog-friendly'],['act','Activities'],['decision','Decisions'],['work','Work zones'],['toll','Tolls']];
 const fi={act:'background:var(--gold);border-radius:50%',food:'background:var(--tea);border-radius:3px',decision:'background:var(--grn);transform:rotate(45deg)',work:'background:var(--org);clip-path:polygon(50% 0,100% 100%,0 100%)',toll:'background:var(--pur);border-radius:50%'};
@@ -515,6 +646,11 @@ $('#flt').innerHTML=fl.map(f=>`<button class="chip" type="button" data-f="${f[0]
 /* ---------- map ---------- */
 let map=null,mapReady=false,markers={},labels=[],popup=null,popupId=null,hoverId=null,base='map';
 const dark=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>prefs.theme==='dark'||(prefs.theme!=='light'&&dark.matches);
+const applyTheme=()=>{document.documentElement.style.colorScheme=prefs.theme==='auto'?'light dark':prefs.theme;document.documentElement.classList.toggle('dk',isDark())};applyTheme();dark.addEventListener('change',applyTheme);
+const LAY=[['alt','Other route options'],['lab','Route option labels'],['decision','Decision points'],['work','Work zones'],['toll','Tolls'],['note','Route notes'],['food','Food and gas'],['act','Activities']];
+const layOn=k=>prefs.lay[k]!==false;
+let mk2={},meMk=null,adding=false;
 const STY={light:'https://tiles.openfreemap.org/styles/positron',dark:'https://tiles.openfreemap.org/styles/dark'};
 const SAT={version:8,sources:{
  sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},
@@ -522,12 +658,12 @@ const SAT={version:8,sources:{
  trn:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},
  layers:[{id:'sat',type:'raster',source:'sat'},{id:'trn',type:'raster',source:'trn',paint:{'raster-opacity':.55}},{id:'ref',type:'raster',source:'ref'}]};
 let darkOK=null;
-async function styleFor(){if(base==='sat')return SAT;if(!dark.matches)return STY.light;if(darkOK===null){try{const r=await fetch(STY.dark);darkOK=r.ok?await r.json():false}catch{darkOK=false}}return darkOK||STY.light}
+async function styleFor(){if(base==='sat')return SAT;if(!isDark())return STY.light;if(darkOK===null){try{const r=await fetch(STY.dark);darkOK=r.ok?await r.json():false}catch{darkOK=false}}return darkOK||STY.light}
 const keyIdx=Object.keys(SEG);
 function segFC(){const act=new Set(R.keys);return{type:'FeatureCollection',features:keyIdx.map((k,i)=>({type:'Feature',id:i,properties:{k,a:act.has(k)?1:0},geometry:{type:'LineString',coordinates:SEG[k].c}}))}}
 function addLayers(){
  if(map.getSource('segs'))return;
- const satM=base==='sat',dk=dark.matches;
+ const satM=base==='sat',dk=isDark();
  map.addSource('segs',{type:'geojson',data:segFC()});
  const w=(a,b)=>['interpolate',['exponential',1.4],['zoom'],4,a,14,b];
  map.addLayer({id:'alt-hit',type:'line',source:'segs',filter:['==',['get','a'],0],paint:{'line-color':'#000','line-opacity':0,'line-width':w(14,24)}});
@@ -537,7 +673,7 @@ function addLayers(){
  map.addLayer({id:'act',type:'line',source:'segs',filter:['==',['get','a'],1],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':satM?'#3d8bff':(dk?'#5b93ff':'#1557d0'),'line-width':w(4,9)}});
  map.on('mousemove','alt-hit',e=>{map.getCanvas().style.cursor='pointer';const id=e.features[0].id;if(hoverId!==id){if(hoverId!==null)map.setFeatureState({source:'segs',id:hoverId},{hover:false});hoverId=id;map.setFeatureState({source:'segs',id},{hover:true})}});
  map.on('mouseleave','alt-hit',()=>{map.getCanvas().style.cursor='';if(hoverId!==null)map.setFeatureState({source:'segs',id:hoverId},{hover:false});hoverId=null});
- map.on('click','alt-hit',e=>{const k=e.features[0].properties.k,c=implied(k);if(c)choose(c,true)});
+ map.on('click','alt-hit',e=>{if(adding)return;const k=e.features[0].properties.k,c=implied(k);if(c)choose(c,true)});
 }
 async function initMap(){
  if(!window.maplibregl){$('#mapmsg').textContent='The map library didn’t load. Check your connection and reload the page.';return}
@@ -553,19 +689,22 @@ async function initMap(){
  map.addControl(new maplibregl.ScaleControl({unit:'imperial'}),'bottom-right');
  map.on('style.load',()=>{$('#mapmsg')?.remove();addLayers();mapReady=true;updateMap(false)});
  map.on('zoom',zoomUI);
- dark.addEventListener('change',()=>{if(base==='map')setBase('map',true)});
+ dark.addEventListener('change',()=>{if(base==='map'&&prefs.theme==='auto')setBase('map',true)});
+ map.on('click',e=>{if(!adding)return;const p=locate([e.lngLat.lng,e.lngLat.lat],R.keys,R.off);if(p.d>20000){toast('Tap closer to the blue route line');return}
+  let n=1;while(mine.some(c=>c.id==='c'+n))n++;const id='c'+n;mine.push({id,n:'Stop at mile '+Math.round(p.m),lat:+p.pt[1].toFixed(5),lon:+p.pt[0].toFixed(5),min:20});
+  setAdding(false);render();openPop(id);toast(`Added a 20-minute stop at mile ${Math.round(p.m)}. Rename it or change the time in its card.`)});
  // markers
  for(const s of DATA.stops){
   const el=document.createElement('div');el.className='pin '+s.k[0];el.innerHTML=s.k[0]==='start'?'<i>A</i>':s.k[0]==='end'?'<i>B</i>':'<i></i>';
   el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',s.n);
   el.addEventListener('click',ev=>{ev.stopPropagation();openPop(s.id)});
   el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openPop(s.id)}});
-  markers[s.id]=new maplibregl.Marker({element:el}).setLngLat([s.ll[1],s.ll[0]]).addTo(map);
+  markers[s.id]=new maplibregl.Marker({element:el}).setLngLat([s.ll[1],s.ll[0]]).addTo(map);el.setAttribute('aria-label',s.n);
  }
  for(const l of DATA.lab){
   const el=document.createElement('button');el.type='button';el.className='alab';el.dataset.d=l.d;el.dataset.o=l.o;el.textContent=optName(l.d,l.o);
   el.addEventListener('click',ev=>{ev.stopPropagation();choose({[l.d]:l.o,...(l.d==='harbor'||l.d==='dc'?{route:'i95'}:{})},true)});
-  labels.push({l,el,m:new maplibregl.Marker({element:el,anchor:'center'}).setLngLat([l.ll[1],l.ll[0]]).addTo(map)});
+  labels.push({l,el,m:new maplibregl.Marker({element:el,anchor:'center'}).setLngLat([l.ll[1],l.ll[0]]).addTo(map)});el.setAttribute('aria-label','Switch to '+optName(l.d,l.o));
  }
  zoomUI();
 }
@@ -574,7 +713,7 @@ function zoomUI(){
  $('#map').classList.toggle('zlo',z<7);$('#map').classList.toggle('zmid',z<8.5);$('#map').classList.toggle('flt',flt!=='all');
  for(const x of labels){
   const relevant=!(x.l.d==='harbor'||x.l.d==='dc')||ch.route==='i95';
-  x.el.classList.toggle('hid',z<x.l.mz||z>x.l.mz+4.5||!relevant);
+  x.el.classList.toggle('hid',z<x.l.mz||z>x.l.mz+4.5||!relevant||!layOn('lab')||!layOn('alt'));
  }
 }
 async function setBase(b,force){if(!map||(b===base&&!force))return;base=b;$$('[data-bm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bm===b));const st=await styleFor();mapReady=false;map.setStyle(st,{diff:false});$$('[data-bm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bm===b))}
@@ -586,6 +725,16 @@ function updateMap(){
   const el=m.getElement();el.classList.toggle('hid',!vis);if(r)m.setLngLat([r.ll[1],r.ll[0]]);
   if(has(s,'food')){const pl=r&&isPlan(r);el.classList.toggle('plan',!!pl);el.firstChild.textContent=pl?pno(r):'';m.getElement().style.zIndex=pl?2:''}}
  for(const x of labels)x.el.classList.toggle('act',ch[x.l.d]===x.l.o);
+ for(const id of ['alt-hit','alt-case','alt'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',layOn('alt')?'visible':'none');
+ for(const s of DATA.stops){const k=s.k[0];if(k==='start'||k==='end')continue;const r=on.get(s.id);const keep=r&&(isPlan(r)||R.act.includes(r));markers[s.id].getElement().classList.toggle('off',!layOn(k)&&!keep)}
+ for(const id in mk2)if(!R.mine.some(x=>x.id===id)){mk2[id].remove();delete mk2[id]}
+ for(const x of R.mine){if(mk2[x.id]){mk2[x.id].setLngLat([x.ll[1],x.ll[0]]);mk2[x.id].getElement().setAttribute('aria-label',mine.find(c=>c.id===x.id).n);continue}
+  const id=x.id,el=document.createElement('div');el.className='pin mine';el.innerHTML='<i></i>';el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',mine.find(c=>c.id===id).n);el.title='Drag to move';
+  el.addEventListener('click',ev=>{ev.stopPropagation();openPop(id)});el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openPop(id)}});
+  const m=new maplibregl.Marker({element:el,draggable:true}).setLngLat([x.ll[1],x.ll[0]]).addTo(map);el.setAttribute('aria-label',mine.find(c=>c.id===id).n);
+  m.on('dragend',()=>{const ll=m.getLngLat(),c=mine.find(q=>q.id===id);if(!c)return;const p=locate([ll.lng,ll.lat],R.keys,R.off);if(p.d>20000)toast('Drop it closer to your route');else{c.lat=+p.pt[1].toFixed(5);c.lon=+p.pt[0].toFixed(5);if(/^Stop at mile \d+$/.test(c.n))c.n='Stop at mile '+Math.round(p.m);toast(`Moved to mile ${Math.round(p.m)}`)}render()});
+  mk2[id]=m}
+ if(live&&live.pt){if(!meMk){const el=document.createElement('div');el.className='pin me';el.innerHTML='<i></i>';el.setAttribute('aria-label','You are here');meMk=new maplibregl.Marker({element:el});el.setAttribute('aria-label','You are here')}meMk.setLngLat(live.pt).addTo(map)}else if(meMk)meMk.remove();
  zoomUI();
  if(popupId){const s=R.stops.find(s=>s.id===popupId);if(s)popup.setHTML(popHTML(s));else{popup.remove()}}
 }
@@ -614,8 +763,120 @@ function choose(c,fromMap){
  const names=Object.keys(c).filter(k=>k!=='route'||Object.keys(c).length===1).map(k=>optName(k,c[k]));
  toast(`${names.join(' + ')}: ${Math.round(after.mi)} mi, ${dur(after.t)} (${sign(dt,'min')})`);
 }
-function render(){compute();renderPlan();renderActs();renderPresets();renderDecs();renderSummary();renderList();updateMap()}
+/* ---------- weather ---------- */
+const WXP=[];for(const k in SEG){const n=Math.max(1,Math.round(SEG[k].mi/30));for(let i=0;i<=n;i++)WXP.push({k,f:i/n,p:ptAt(k,i/n)})}
+let wx={st:'load',d:null};
+const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Storms with hail',99:'Storms with hail'};
+async function loadWx(){
+ const u='https://api.open-meteo.com/v1/forecast?latitude='+WXP.map(x=>x.p[1].toFixed(2)).join(',')+'&longitude='+WXP.map(x=>x.p[0].toFixed(2)).join(',')+'&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&start_date=2026-12-19&end_date=2026-12-20';
+ try{const r=await fetch(u);const j=await r.json();if(!r.ok)throw new Error(j&&j.reason||r.status);const a=Array.isArray(j)?j:[j];if(a.length!==WXP.length)throw new Error('size');wx={st:'ok',d:a.map(x=>x.hourly)}}
+ catch(e){wx={st:'err',msg:String(e.message||e)}}
+ renderWx();renderList();if(popupId&&popup){const s=R.stops.find(x=>x.id===popupId);if(s)popup.setHTML(popHTML(s))}
+}
+function wxAt(k,f,min){
+ if(wx.st!=='ok')return null;let bi=-1,bd=9;WXP.forEach((x,i)=>{if(x.k===k&&Math.abs(x.f-f)<bd){bd=Math.abs(x.f-f);bi=i}});if(bi<0)return null;
+ const h=wx.d[bi],i=Math.max(0,Math.min(h.time.length-1,Math.round(min/60)));const t=h.temperature_2m[i];if(t==null)return null;
+ return{t,p:h.precipitation_probability?h.precipitation_probability[i]??0:0,c:h.weather_code?h.weather_code[i]:null,w:h.wind_speed_10m?h.wind_speed_10m[i]:null};
+}
+const wxFor=s=>s&&s.seg?wxAt(s.seg,s.f,eta(s)):null;
+const wxTxt=w=>`${Math.round(w.t)}°F, ${(WMO[w.c]||'').toLowerCase()||'n/a'}${w.p>=20?`, ${w.p}% chance of ${w.t<=33?'snow or ice':'rain'}`:''}${w.w>=20?`, wind ${Math.round(w.w)} mph`:''}`;
+function renderWx(){
+ const el=$('#wx');
+ if(wx.st==='load'){el.innerHTML='<p class="hint">Loading the forecast…</p>';return}
+ if(wx.st==='err'){el.innerHTML='<div class="stat"><b>Forecast not available right now</b><span>Open-Meteo didn’t respond. It fills in automatically next time you open the page with a connection.</span></div>';return}
+ // scan the route hour by hour
+ let worst=null,ice=null,fog=null,hi=-99,lo=199;
+ for(const k of R.keys){WXP.forEach(x=>{if(x.k!==k)return;const m=R.off[k].mi+x.f*SEG[k].mi,tt=R.off[k].t+x.f*SEG[k].t;const s={m,tt,seg:k,f:x.f};if(passed(s))return;const w=wxAt(k,x.f,eta(s));if(!w)return;
+  hi=Math.max(hi,w.t);lo=Math.min(lo,w.t);if(!worst||w.p>worst.w.p)worst={w,s};if(w.t<=33&&w.p>=30&&!ice)ice={w,s};if((w.c===45||w.c===48)&&!fog)fog={w,s}})}
+ const near=s=>{let b=null;for(const x of R.stops){if(has(x,'food')||x.dur||x.k[0]==='mine')continue;if(!b||Math.abs(x.m-s.m)<Math.abs(b.m-s.m))b=x}return b?b.n.split(':')[0].split(' (')[0]:'mile '+Math.round(s.m)};
+ let h='';
+ if(ice)h+=`<div class="stat no wxs"><b>Possible ice near ${near(ice.s)}</b><span>${Math.round(ice.w.t)}°F with a ${ice.w.p}% chance of precipitation around ${fmt(eta(ice.s))}. Bridges freeze first.</span></div>`;
+ if(worst&&worst.w.p>=40)h+=`<div class="stat warn wxs"><b>${worst.w.p>=60?'Rain likely':'Some rain possible'} near ${near(worst.s)}</b><span>${worst.w.p}% chance around ${fmt(eta(worst.s))}. Add a little time for wet roads.</span></div>`;
+ else h+=`<div class="stat ok wxs"><b>Mostly dry along the way</b><span>No more than a ${worst?worst.w.p:0}% chance of rain at any point on your timing.</span></div>`;
+ if(fog)h+=`<div class="stat warn wxs"><b>Fog possible near ${near(fog.s)}</b><span>Around ${fmt(eta(fog.s))}. Low ground by Lake Marion and the rivers fogs up first.</span></div>`;
+ h+=`<p class="hint" style="margin:6px 0 4px">Temperatures from ${Math.round(lo)}°F to ${Math.round(hi)}°F on your timing.</p>`;
+ const rows=[R.stops[0],...[...R.plan,...R.act,...R.mine].sort((a,b)=>a.m-b.m),R.stops[R.stops.length-1]];
+ h+=rows.map(s=>{const w=wxFor(s);return w?`<div class="wxr"><span class="t">${passed(s)?'passed':fmt(eta(s))}</span><span class="n">${s.id==='nyc'?'Leave NYC':s.id==='end'?'Arrive home':s.n}</span><span class="v">${Math.round(w.t)}°F</span><span class="c">${WMO[w.c]||''}${w.p>=10?` · ${w.p}% chance of ${w.t<=33?'snow or ice':'rain'}`:''}${w.w>=20?` · wind ${Math.round(w.w)} mph`:''}</span></div>`:''}).join('');
+ el.innerHTML=h;
+}
+
+/* ---------- gas and cost ---------- */
+function renderFuel(){
+ const c=prefs.car;for(const k of ['mpg','ppg','rng','ppl'])if(document.activeElement!==$('#'+k))$('#'+k).value=c[k];
+ const gal=R.mi/c.mpg,cost=gal*c.ppg;
+ const pts=[{m:0,n:'NYC'},...R.plan.map(p=>({m:p.m,n:p.n.split(' (')[0]})),{m:R.mi,n:'home'}];let w={d:-1};
+ for(let i=0;i<pts.length-1;i++){const d=pts[i+1].m-pts[i].m;if(d>w.d)w={d,a:pts[i].n,b:pts[i+1].n}}
+ const ok=w.d<=c.rng*0.8;
+ $('#fuel').innerHTML=`<div class="stat"><b>About ${Math.round(gal)} gallons, $${Math.round(cost)} in gas</b><span>${c.ppl>1?`About $${Math.round(cost/c.ppl)} each for ${c.ppl} people. `:''}Tolls not included.</span></div>
+ <div class="stat ${ok?'ok':'warn'}"><b>Longest stretch between gas: ${Math.round(w.d)} mi</b><span>${w.a} to ${w.b}. ${ok?`Fine for a ${c.rng}-mile range, so start with a full tank and fill up at your stops.`:`That’s more than 80% of your ${c.rng}-mile range. Add a stop or don’t skip one.`}</span></div>`;
+}
+
+/* ---------- itinerary, export ---------- */
+function itin(){
+ const S=R.stops[0],E=R.stops[R.stops.length-1];
+ const mid=[...R.plan.map(p=>({s:p,min:brk?smin[p.sl]:0,kind:SLOT[p.sl].n})),...R.act.map(a=>({s:a,min:a.dur,kind:a.kind||'Activity'})),...R.mine.map(x=>({s:x,min:brk?x.min:0,kind:'Your stop'}))].sort((a,b)=>a.s.m-b.s.m);
+ return[{s:S,min:0,kind:'Leave',name:'Leave '+ORIG.split(',')[0]},...mid.map(x=>({...x,name:x.s.n})),{s:E,min:0,kind:'Arrive',name:'Arrive: '+HOME}];
+}
+const untag=t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent};
+function routeName(){const m=PRE.find(p=>DEC.every(d=>presetChoice(p)[d.id]===ch[d.id]));return m?m.n:'Custom route'}
+function itinText(){
+ const L=[`Road trip, Sat Dec 19: NYC to North Charleston`,`${routeName()} · ${Math.round(R.mi)} mi · leave ${fmt(dep)}, arrive ~${fmt(eta(R.stops[R.stops.length-1]))}`,''];
+ for(const x of itin()){const w=wxFor(x.s);L.push(`${fmt(eta(x.s))}  ${untag(x.name)}${x.min?` (${dur(x.min)})`:''}${w?` · ${Math.round(w.t)}°F ${(WMO[w.c]||'').toLowerCase()}`:''}`)}
+ L.push('',location.href);return L.join('\n');
+}
+function icsFile(){
+ const D0=Date.UTC(2026,11,19,5,0),ts=m=>new Date(D0+Math.round(m)*60000).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const tx=t=>untag(t).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const fold=l=>{const o=[];while(l.length>74){o.push(l.slice(0,74));l=' '+l.slice(74)}o.push(l);return o.join('\r\n')};
+ const ev=itin().map((x,i)=>{const a=eta(x.s),b=a+Math.max(x.min,15);return['BEGIN:VEVENT','UID:rt'+i+'-'+x.s.id+'@roadtrip-dec19','DTSTAMP:'+now,'DTSTART:'+ts(a),'DTEND:'+ts(b),'SUMMARY:'+tx((x.kind==='Leave'||x.kind==='Arrive'?'':'Road trip: ')+x.name),'LOCATION:'+tx(x.s.q||x.s.ll.join(',')),'DESCRIPTION:'+tx((x.s.sum||'')+' '+location.href),'END:VEVENT'].map(fold).join('\r\n')});
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//roadtrip//route planner//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n';
+}
+function download(name,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function buildPrint(){
+ const rows=itin().map(x=>{const w=wxFor(x.s);return`<tr><td class="t">${fmt(eta(x.s))}</td><td><b>${x.name}</b><br><span>${x.kind}${x.min?` · ${dur(x.min)}`:''} · mile ${Math.round(x.s.m)}</span></td><td>${w?wxTxt(w):''}</td></tr>`}).join('');
+ const dec=DEC.filter(d=>!(d.need&&Object.entries(d.need).some(([k,v])=>ch[k]!==v))).map(d=>`${d.t}: ${optName(d.id,ch[d.id])}`).join(' · ');
+ $('#print').innerHTML=`<h1>NYC to North Charleston · Sat, Dec 19</h1><p class="meta">${routeName()} · ${Math.round(R.mi)} miles · ${dur(R.t*fac())} driving · leave ${fmt(dep)}, arrive about ${fmt(eta(R.stops[R.stops.length-1]))}</p><table><thead><tr><th>Time</th><th>Stop</th><th>Forecast</th></tr></thead><tbody>${rows}</tbody></table><p class="foot">${dec}</p><p class="foot">Live plan: ${esc(location.href)}</p>`;
+}
+
+/* ---------- live ---------- */
+function goLive(){
+ if(!navigator.geolocation){toast('Location isn’t available in this browser');return}
+ toast('Finding you on the route…');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const pt=[pos.coords.longitude,pos.coords.latitude],p=locate(pt,R.keys,R.off),n=new Date();
+  let now=n.getHours()*60+n.getMinutes();if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===20)now+=1440;
+  live={m:p.m,tt:p.tt,now,d:p.d,pt,at:n};render();
+  if(map){if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});map.flyTo({center:pt,zoom:9,speed:1.2})}
+  toast(`You’re near mile ${Math.round(p.m)}. Times ahead are updated.`);
+ },err=>toast(err.code===1?'Location permission was denied, so times stay as planned.':'Couldn’t get your location. Try again in a moment.'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+function renderLive(){
+ const el=$('#livebar');if(!live){el.hidden=true;return}
+ const E=R.stops[R.stops.length-1],left=eta(E)-live.now,next=[...R.plan,...R.act,...R.mine].filter(s=>!passed(s)).sort((a,b)=>a.m-b.m)[0];
+ const off=live.d>3000?` You’re about ${Math.round(live.d/1609)} mi from the route, so this uses the closest point.`:'';
+ el.hidden=false;el.innerHTML=`<b>Live: about ${dur(left)} to go, home around ${fmt(eta(E))}</b>Near mile ${Math.round(live.m)} as of ${fmt(live.now)}.${next?` Next stop: ${next.n} at ${fmt(eta(next))}.`:''}${off}<div style="margin-top:6px"><button type="button" data-live>Update again</button><button type="button" id="liveOff">Back to the plan</button></div>`;
+}
+
+/* ---------- layers panel ---------- */
+function renderLayers(){
+ $('#lyr').innerHTML='<b>Show on the map</b>'+LAY.map(([k,n])=>`<label><input type="checkbox" data-lay="${k}" ${layOn(k)?'checked':''}> ${n}</label>`).join('')+
+  `<b>Theme</b><div class="seg" role="group" aria-label="Theme">${['auto','light','dark'].map(t=>`<button type="button" data-theme="${t}" aria-pressed="${prefs.theme===t}">${t==='auto'?'Auto':t==='light'?'Light':'Dark'}</button>`).join('')}</div>`;
+}
+function setAdding(v){adding=v;$('#map').classList.toggle('adding',v);$$('.mtools [data-add]').forEach(b=>b.setAttribute('aria-pressed',v));if(v){if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});toast('Tap the map along your route to drop a stop')}}
+function render(){compute();renderPlan();renderMine();renderActs();renderPresets();renderDecs();renderSummary();renderWx();renderFuel();renderList();updateMap();renderLive()}
 document.addEventListener('click',e=>{
+ if($('#lyr').classList.contains('on')&&!e.target.closest('#lyr')&&!e.target.closest('#lyrB')){$('#lyr').classList.remove('on');$('#lyrB').setAttribute('aria-expanded','false')}
+ if(e.target.closest('#lyrB')){const on=$('#lyr').classList.toggle('on');$('#lyrB').setAttribute('aria-expanded',on);return}
+ const th=e.target.closest('[data-theme]');if(th){prefs.theme=th.dataset.theme;savePrefs();applyTheme();renderLayers();if(base==='map')setBase('map',true);return}
+ const pd=e.target.closest('[data-pad]');if(pd){pad=+pd.dataset.pad;render();toast(pad?`Added ${pad}% to driving time: home ~${fmt(eta(R.stops[R.stops.length-1]))}`:`Typical traffic: home ~${fmt(eta(R.stops[R.stops.length-1]))}`);return}
+ if(e.target.closest('[data-add]')){setAdding(!adding);return}
+ if(e.target.closest('[data-live]')){goLive();return}
+ if(e.target.closest('#liveOff')){live=null;render();toast('Back to the planned times');return}
+ const md=e.target.closest('[data-mdel]');if(md){const i=mine.findIndex(c=>c.id===md.dataset.mdel);if(i>=0){const n=mine[i].n;mine.splice(i,1);if(popupId===md.dataset.mdel&&popup)popup.remove();render();toast(`Removed ${n}`)}return}
+ if(e.target.closest('#copyTxt')){const t=itinText();navigator.clipboard.writeText(t).then(()=>toast('Itinerary copied. Paste it into your group chat.'),()=>toast('Couldn’t copy. Try the Share button instead.'));return}
+ if(e.target.closest('#ics')){download('road-trip-dec-19.ics','text/calendar',icsFile());toast('Calendar file downloaded. Open it to add every stop.');return}
+ if(e.target.closest('#prt')){buildPrint();window.print();return}
  const o=e.target.closest('[data-opt]');if(o&&!o.disabled){choose({[o.dataset.dec]:o.dataset.opt});return}
  const p=e.target.closest('[data-pre]');if(p){const pr=PRE.find(x=>x.id===p.dataset.pre);const before=totals(ch);ch=presetChoice(pr);render();const a=totals(ch);toast(`${pr.n}: ${Math.round(a.mi)} mi, ${dur(a.t)}`);fitAll();return}
  const g=e.target.closest('[data-go]');if(g){const id=g.dataset.go;if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});openPop(id,true);return}
@@ -630,10 +891,25 @@ document.addEventListener('click',e=>{
 $('#plan').addEventListener('change',e=>{const sel=e.target.closest('select[data-slot]');if(!sel)return;pick[sel.dataset.slot]=sel.value;render()});
 $('#brk').addEventListener('change',e=>{brk=e.target.checked;render()});
 $('#fit').addEventListener('click',fitAll);
-$('#share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copied. It opens with your choices.')}catch{toast('Copy this page’s address to share your choices.')}});
+$('#share').addEventListener('click',async()=>{
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'NYC to North Charleston road trip',text:'Our plan for Saturday:',url:location.href});return}catch(err){if(err&&err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(location.href);toast('Link copied. It opens with your route, times and stops.')}catch{toast('Copy this page’s address to share your plan.')}});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('[data-lay]')){prefs.lay[t.dataset.lay]=t.checked;savePrefs();updateMap();return}
+ if(t.matches('[data-smin]')){smin[t.dataset.smin]=+t.value;render();return}
+ if(t.matches('[data-mmin]')){const c=mine.find(x=>x.id===t.dataset.mmin);if(c){c.min=+t.value;render()}return}
+ if(t.matches('[data-mname]')){const c=mine.find(x=>x.id===t.dataset.mname);if(c){c.n=clean(t.value)||'My stop';render()}return}
+ if(t.id==='depT'&&t.value){const [h,m]=t.value.split(':').map(Number);dep=Math.round((h*60+m)/5)*5;render();toast(`Leaving at ${fmt(dep)}: home ~${fmt(eta(R.stops[R.stops.length-1]))}`);return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(['mpg','ppg','rng','ppl'].includes(t.id)){const v=+t.value;const lim={mpg:[5,150],ppg:[1,10],rng:[50,1000],ppl:[1,12]}[t.id];if(v>=lim[0]&&v<=lim[1]){prefs.car[t.id]=v;savePrefs();renderFuel()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(adding)setAdding(false);$('#lyr').classList.remove('on');$('#lyrB').setAttribute('aria-expanded','false')}});
+window.addEventListener('beforeprint',buildPrint);
 
+renderLayers();
 render();
 initMap();
+loadWx();
 })();
 </script>
 </body>
