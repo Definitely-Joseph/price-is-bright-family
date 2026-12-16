@@ -2,7 +2,7 @@
 // Page: network first, so updates show up right away. Libraries: cache first.
 // Map tiles: saved as you look at them (about 900 kept). Map styles: network first.
 // Photos from Wikimedia: saved the first time they show (about 160 kept), so they work offline too.
-const V='rt-v3',TILES='rt-tiles',PICS='rt-photos';
+const V='rt-v4',TILES='rt-tiles',PICS='rt-photos';
 const LIB=['https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled([c.add('./'),...LIB.map(u=>c.add(u))])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!==TILES&&n!==PICS).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
