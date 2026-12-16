@@ -1,7 +1,7 @@
 // Keeps the road trip map working with weak or no signal.
 // Page: network first, so updates show up right away. Libraries: cache first.
 // Map tiles: saved as you look at them (about 900 kept). Map styles: network first.
-const V='rt-v1',TILES='rt-tiles';
+const V='rt-v2',TILES='rt-tiles';
 const LIB=['https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled([c.add('./'),...LIB.map(u=>c.add(u))])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!==TILES).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
