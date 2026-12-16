@@ -9,6 +9,7 @@ Live at https://definitely-joseph.github.io/price-is-bright-family/roadtrip/
 - `sw.js` keeps the page working with weak or no signal. It saves the page, the map library and the map tiles you've looked at.
 - `manifest.webmanifest` and the `icon-*.png` files let people add the page to their phone's home screen.
 - `preview.png` is the image shown when the link is shared in a text or chat.
+- `ao.json` holds the Atlas Obscura places in the eight states the drive passes through: names, towns, map points and links only, taken in December 2026. The write-ups and photos stay on atlasobscura.com. If this file is missing, the page just leaves that layer out.
 
 ## Sharing a plan
 
