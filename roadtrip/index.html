@@ -26,29 +26,65 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* hero */
-.hero{background:var(--asp);color:#fff;padding:20px 20px 18px}
+.hero{background:var(--asp);color:#fff;padding:18px 20px 16px}
 .w{max-width:1480px;margin:0 auto;padding:0 20px}
 .hero .eyebrow{display:inline-block;background:#0b6e3d;color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;padding:3px 10px;border-radius:5px;border:2px solid #fff;margin-bottom:10px}
-.hero h1{font-size:clamp(28px,6vw,38px);line-height:1.05;font-weight:800;margin:0 0 6px}
+.hero h1{font-size:clamp(25px,5.4vw,31px);line-height:1.08;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
 .hero p{color:#c9cdd1;margin:0;max-width:72ch}
-.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 26px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:14px}
 .kpis div{display:flex;flex-direction:column}
-.kpis b{white-space:nowrap;font-size:23px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;transition:color .3s}
-.kpis span{font-size:13px;color:#aeb4ba}
+.kpis b{white-space:nowrap;font-size:21px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;transition:color .3s}
+.kpis span{font-size:12.5px;color:#aeb4ba;line-height:1.3}
 .kpis .g b{color:#3fbf7a}.kpis .o b{color:#f39a3d}.kpis .p b{color:#b49cf5}
 .kpis b.flash{color:#ffd54a!important}
 
 /* layout */
-.app{display:grid;grid-template-columns:410px minmax(0,1fr);grid-template-areas:"hero map" "panel map";grid-template-rows:auto 1fr;align-items:start}
-.hero{grid-area:hero;border-right:1px solid #000}
-.panel{grid-area:panel;padding:18px 18px 28px;border-right:1px solid var(--ln);background:var(--card);align-self:stretch}
-.mapwrap{grid-area:map;position:sticky;top:0;height:100vh;height:100dvh}
+.app{display:grid;grid-template-columns:440px minmax(0,1fr);height:100vh;height:100dvh}
+.side{overflow-y:auto;overflow-x:hidden;background:var(--card);border-right:1px solid var(--ln);overscroll-behavior:contain;scrollbar-width:thin}
+.panel{padding:6px 18px 32px;container-type:inline-size}
+.mapwrap{position:relative;height:100%}
 #map{position:absolute;inset:0;background:light-dark(#dfe6ea,#151b20)}
+.hero .lede{font-size:14.5px}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:6;display:flex;background:var(--card);border-bottom:1px solid var(--ln);padding:0 6px;box-shadow:0 6px 10px -10px #0005}
+.tabs button{flex:1 1 0;min-width:0;border:0;background:none;padding:9px 1px 7px;font-weight:700;font-size:12px;letter-spacing:.01em;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;transition:color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--blu);border-bottom-color:var(--blu)}
+.tabs .ti{position:relative;display:block;width:22px;height:22px}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true] svg{stroke-width:2.3}
+.tabs .tlb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabs .cnt{position:absolute;top:-5px;left:14px;font-size:10.5px;font-weight:800;line-height:16px;min-width:16px;padding:0 4px;border-radius:8px;background:var(--ink);color:var(--card);text-align:center;box-shadow:0 0 0 2px var(--card)}
+.tabs .cnt:empty{display:none}
+@media(max-width:380px){.tabs button{font-size:11px}.tabs{padding:0 2px}}
+.tabs .cnt.al{background:var(--org);color:#fff}
+.tabs .cnt.on{background:var(--gold);color:#1b1e21}
+.pane{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pane>h2:first-child{margin-top:16px}
+.next{margin-top:22px;display:flex;justify-content:flex-end}
+.about p{font-size:13px;color:var(--mut);margin:0 0 8px}
+/* day bar */
+.day{margin-top:16px}
+.day .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:#aeb4ba;margin-bottom:6px;font-weight:600;gap:10px;white-space:nowrap}
+.day .lbl b{color:#fff;font-weight:800}
+.day .bar{position:relative;height:18px;border-radius:9px;background:#3d6fd6;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff22}
+.day .bar i{position:absolute;top:0;bottom:0;display:block}
+.day .bar .nt{right:0;background:repeating-linear-gradient(135deg,#0a1630e6 0 5px,#0a1630a6 5px 10px)}
+.day .bar .b{cursor:pointer;min-width:5px;box-shadow:-1px 0 0 #1b1e21,1px 0 0 #1b1e21}
+.day .bar .b:hover,.day .bar .b:focus-visible{filter:brightness(1.25)}
+.day .bar .b.food{background:#2ec4b6}.day .bar .b.act{background:#f2c14e}.day .bar .b.mine{background:#ec5f9c}
+.day .bar .now{width:3px;background:#fff;box-shadow:0 0 6px #fff}
+.day .ticks{position:relative;height:15px;font-size:11px;color:#8d959c;margin-top:4px;font-variant-numeric:tabular-nums}
+.day .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.day .key{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:#aeb4ba;margin-top:3px}
+.day .key span{white-space:nowrap}.day .key b{color:#e8eaed;font-weight:700;font-variant-numeric:tabular-nums}
+.day .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 @media(max-width:960px){
- .hero p{font-size:14.5px}
- .app{grid-template-columns:1fr;grid-template-areas:"hero" "map" "panel"}
- .panel{border-right:0;border-bottom:1px solid var(--ln)}
- .mapwrap{position:relative;height:72vh;height:72svh}
+ .app{display:flex;flex-direction:column;height:auto}
+ .side{display:contents}
+ .hero{order:1}.mapwrap{order:2;height:64vh;height:64svh;flex:none}.tabs{order:3}.panel{order:4;background:var(--card);min-height:60vh}
+ .hero .lede{font-size:14px}
 }
 .panel h2{font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px}
 .panel h2:first-child{margin-top:0}
@@ -59,7 +95,8 @@ button{font:inherit;color:inherit}
 .pre b{font-size:15px;line-height:1.2}
 .pre span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .pre[aria-pressed=true]{border-color:var(--blu);background:var(--sel);box-shadow:inset 0 0 0 1px var(--blu)}
-.custom{font-size:13px;color:var(--mut);margin:8px 0 0;min-height:20px}
+.custom{font-size:13px;color:var(--mut);margin:8px 0 0}
+.custom:empty{display:none}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -79,9 +116,9 @@ button{font:inherit;color:inherit}
 .dec .wh{font-size:13px;color:var(--mut);margin:1px 0 8px}
 .opts{display:flex;flex-direction:column;gap:6px}
 .opt{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--ln);border-radius:8px;background:var(--card);padding:8px 10px;cursor:pointer;min-height:42px}
-.opt::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--mut)}
+.opt::before{content:"";box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:2px solid var(--mut)}
 .opt[aria-pressed=true]{border-color:var(--blu);background:var(--sel)}
-.opt[aria-pressed=true]::before{border:4px solid var(--blu)}
+.opt[aria-pressed=true]::before{border:5px solid var(--blu)}
 .opt .nm{font-weight:700;font-size:14px;line-height:1.25}
 .opt .sub{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
 .opt .dl{font-size:12.5px;font-weight:700;color:var(--mut);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -137,11 +174,31 @@ button{font:inherit;color:inherit}
 .seg button{border:0;background:none;padding:0 12px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mtools .btn{min-height:36px;box-shadow:0 1px 4px #0003;font-size:13px}
-.legend{position:absolute;left:10px;bottom:28px;z-index:2;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 4px #0002;backdrop-filter:blur(4px)}
+.legend{position:absolute;left:10px;bottom:28px;max-width:calc(100% - 20px);z-index:2;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 4px #0002;backdrop-filter:blur(4px)}
+.legend summary{cursor:pointer;font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;list-style:none;display:flex;align-items:center;gap:6px}
+.legend summary::-webkit-details-marker{display:none}
+.legend summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.legend[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+.legend .lg{display:grid;grid-template-columns:auto auto;gap:5px 16px;margin-top:6px}
+.legend .lg span:nth-child(-n+2){grid-column:1/3}
 .legend span{display:flex;align-items:center;gap:8px}
+.legend .pk{width:12px;height:12px;display:inline-block;flex:none}
+.legend .pk.food{width:16px;height:16px;border-radius:5px;background:var(--tea);color:#fff;font:800 10px/16px Overpass,sans-serif;text-align:center;font-style:normal}
+.legend .pk.act{background:var(--gold);border-radius:50%}
+.legend .pk.mine{background:#c2185b;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.legend .pk.decision{background:var(--grn);transform:rotate(45deg) scale(.85);border-radius:2px}
+.legend .pk.work{background:var(--org);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.legend .pk.toll{background:var(--pur);border-radius:50%}
 .legend i.l{width:26px;height:0;border-top:5px solid var(--blu);border-radius:3px}
 .legend i.a{width:26px;height:0;border-top:3px dashed #8a9096}
-@media(max-width:960px){.legend{display:none}}
+.seg.tools button{display:inline-flex;align-items:center;gap:6px}
+.seg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.seg button+button{border-left:1px solid var(--ln)}
+.seg button:hover{background:var(--sel)}
+.seg button[aria-pressed=true]:hover{background:var(--ink)}
+.seg [data-add][aria-pressed=true],.seg [data-add][aria-pressed=true]:hover{background:#c2185b;color:#fff}
+.seg #lyrB[aria-expanded=true]{background:var(--sel);color:var(--blu)}
+@media(max-width:1180px){.seg.tools span{display:none}.seg.tools button{padding:0 11px}}
 .toast{position:absolute;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;z-index:3;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-weight:600;font-size:14px;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #mapmsg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--mut)}
@@ -189,10 +246,10 @@ button{font:inherit;color:inherit}
 .tlbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px}
 .st h3{font-size:20px;font-weight:800;margin:22px 0 4px;display:flex;align-items:center;gap:10px}
 .st h3 small{font-size:13px;color:var(--mut);font-weight:600}
-.stops{background:linear-gradient(var(--ln),var(--ln)) no-repeat 91px 0/3px 100%}
+.stops{background:linear-gradient(var(--ln),var(--ln)) no-repeat 92.5px 0/3px 100%}
 .stop>summary{display:grid;grid-template-columns:72px 24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none;min-height:44px}
 .stop>summary::-webkit-details-marker{display:none}
-.tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.2}
+.tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.2;white-space:nowrap}
 .tm small{display:none;font-weight:600;font-size:11.5px;color:var(--blu)}
 .tm.dk small{display:block}
 .dot{width:16px;height:16px;justify-self:center;background:var(--card);border:3px solid var(--blu);border-radius:50%}
@@ -203,7 +260,7 @@ button{font:inherit;color:inherit}
 .dot.food{background:var(--tea);border:0;border-radius:4px}
 .dot.food.plan{width:22px;height:22px;border-radius:6px;color:#fff;font:800 12px/22px Overpass,sans-serif;text-align:center;font-style:normal}
 .stop.isplan>summary .snm{color:var(--tea)}
-.dot.start,.dot.end{background:#13294b;border:0;border-radius:3px}
+.dot.start,.dot.end{background:light-dark(#13294b,#7d9bd6);border:0;border-radius:3px}
 .snm{font-weight:700;font-size:16.5px;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
 .tg{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:10px;color:var(--on)}
@@ -213,7 +270,8 @@ button{font:inherit;color:inherit}
 .bd p{margin:0 0 8px}
 .bd .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bd .opts{max-width:460px;margin:8px 0}
-@media(max-width:600px){.bd{padding-left:0}.stops{background-position:57px 0}.stop>summary{grid-template-columns:50px 18px minmax(0,1fr) auto;gap:8px}.tm{font-size:13.5px}}
+@container (max-width:640px){.bd{padding-left:0}.stops{background-position:75.5px 0}.stop>summary{grid-template-columns:60px 18px minmax(0,1fr) auto;gap:8px}.tm{font-size:13px}.snm{font-size:15.5px}.st h3{font-size:18px}}
+@media(max-width:600px){.bd{padding-left:0}.stops{background-position:75.5px 0}.stop>summary{grid-template-columns:60px 18px minmax(0,1fr) auto;gap:8px}.tm{font-size:13px}}
 /* customize */
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
 .tin{min-height:38px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 10px;width:100%}
@@ -234,9 +292,9 @@ button{font:inherit;color:inherit}
 .pin.off{display:none!important}
 #map.adding .maplibregl-canvas{cursor:crosshair!important}
 .mtools .btn[aria-pressed=true]{background:#c2185b;border-color:#c2185b;color:#fff}
-.lyr{position:absolute;top:54px;left:10px;z-index:4;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px 12px;box-shadow:0 4px 20px #0003;display:none;min-width:230px;max-height:calc(100% - 70px);overflow:auto}
+.lyr{position:absolute;top:56px;left:10px;z-index:4;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px 12px;box-shadow:0 4px 20px #0003;display:none;min-width:230px;max-height:calc(100% - 70px);overflow:auto}
 .lyr.on{display:block}
-@media(max-width:600px){.lyr{top:100px}}
+
 .lyr b{display:block;font-size:12.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 2px}
 .lyr label{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;min-height:34px;cursor:pointer}
 .lyr input{width:18px;height:18px;accent-color:var(--blu)}
@@ -275,56 +333,89 @@ footer p{max-width:85ch;margin:0 0 8px}
 
 
 <div class="app">
+<div class="side" id="side">
 <header class="hero">
 <span class="eyebrow">SAT · DEC 19 · I-95 SOUTH</span>
 <h1>NYC to North Charleston</h1>
-<p>Pick a route, then make each call along the way. The map, miles, times, tolls and work zones update with every choice. Tap any line on the map to switch to it.</p>
+<p class="lede">Pick a route, plan your stops and see how the whole day lays out. The map and every time update as you go.</p>
 <div class="kpis" aria-live="polite">
 <div><b id="kMi">–</b><span>miles</span></div>
-<div><b id="kT">–</b><span id="kTL">driving, typical traffic</span></div>
+<div><b id="kT">–</b><span id="kTL">driving</span></div>
 <div><b id="kArr">–</b><span id="kArrL">arrival</span></div>
 <div class="g"><b id="kD">–</b><span>decision points</span></div>
 <div class="o"><b id="kW">–</b><span>work zones</span></div>
 <div class="p"><b id="kTo">–</b><span>toll points</span></div>
 </div>
+<div class="day" id="day"></div>
 <div class="livebar" id="livebar" hidden></div>
 </header>
-<aside class="panel" aria-label="Route choices">
+<nav class="tabs" role="tablist" aria-label="Planner sections">
+<button type="button" role="tab" id="t-plan" data-tab="plan" aria-controls="p-plan" aria-selected="true"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><span class="tlb">Plan</span></button>
+<button type="button" role="tab" id="t-stops" data-tab="stops" aria-controls="p-stops" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="cnt" id="c-stops"></span></span><span class="tlb">Stops</span></button>
+<button type="button" role="tab" id="t-explore" data-tab="explore" aria-controls="p-explore" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg><span class="cnt" id="c-explore"></span></span><span class="tlb">Explore</span></button>
+<button type="button" role="tab" id="t-weather" data-tab="weather" aria-controls="p-weather" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5h9.25a3.75 3.75 0 0 0 .4-7.48A5.75 5.75 0 0 0 6.1 10 4.25 4.25 0 0 0 7.5 18.5z"/></svg><span class="cnt" id="c-weather"></span></span><span class="tlb">Weather</span></button>
+<button type="button" role="tab" id="t-timeline" data-tab="timeline" aria-controls="p-timeline" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><circle cx="5" cy="6.5" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17.5" r="1.3"/></svg></span><span class="tlb">Timeline</span></button>
+<button type="button" role="tab" id="t-route" data-tab="route" aria-controls="p-route" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19.5" r="2"/><path d="M6 7v1.5a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7M12 12.5v5"/></svg></span><span class="tlb">Route</span></button>
+<button type="button" role="tab" id="t-share" data-tab="share" aria-controls="p-share" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg></span><span class="tlb">Share</span></button>
+</nav>
+<div class="panel">
+
+<section class="pane" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
 <h2>Route</h2>
 <div class="presets" id="presets"></div>
 <p class="custom" id="custom"></p>
-
 <h2>Leave NYC</h2>
 <div class="chips" id="dep"></div>
-<div class="row" style="margin-top:8px"><label class="fld" style="flex:0 0 150px">Or set an exact time<input class="tin" type="time" id="depT" step="300"></label></div>
+<div class="row" style="margin-top:10px"><label class="fld" style="flex:0 0 160px">Or set an exact time<input class="tin" type="time" id="depT" step="300"></label></div>
 <p class="sub2">Traffic padding</p>
 <div class="chips" id="pad"></div>
 <label class="sw"><input type="checkbox" id="brk" checked> <span id="brkL">Include stop time</span></label>
 <div class="stat" id="elStat"><b id="elH"></b><span id="elD"></span></div>
 <div class="stat" id="dkStat"><b id="dkH"></b><span id="dkD"></span></div>
+<h2>Gas and cost</h2>
+<p class="hint">Set these for your car. They’re saved on this device.</p>
+<div class="grid2"><label class="fld">Miles per gallon<input class="tin" type="number" id="mpg" min="5" max="150" step="1" inputmode="decimal"></label><label class="fld">Gas price ($/gal)<input class="tin" type="number" id="ppg" min="1" max="10" step="0.05" inputmode="decimal"></label><label class="fld">Range on a full tank (mi)<input class="tin" type="number" id="rng" min="50" max="1000" step="10" inputmode="numeric"></label><label class="fld">People splitting gas<input class="tin" type="number" id="ppl" min="1" max="12" step="1" inputmode="numeric"></label></div>
+<div id="fuel"></div>
+<div class="next"><button class="btn" type="button" data-tab="stops">Next: your stops →</button></div>
+</section>
 
+<section class="pane" id="p-stops" role="tabpanel" aria-labelledby="t-stops" hidden>
 <h2>Your stops</h2>
 <p class="hint">Big, well-lit exits with reliable food, 24-hour gas and clean restrooms. Pick a different exit or change how long you stay, and the times update.</p>
 <div id="plan"></div>
 <div id="mine"></div>
 <div class="gl"><button class="btn" type="button" data-add>+ Add your own stop on the map</button></div>
+<div class="next"><button class="btn" type="button" data-tab="explore">Next: add an activity →</button></div>
+</section>
+
+<section class="pane" id="p-explore" role="tabpanel" aria-labelledby="t-explore" hidden>
 <h2>Add an activity</h2>
 <p class="hint">Hikes, views and landmarks you can do with the dog, timed against Saturday’s sunset. Adding one pushes every later time back.</p>
 <div class="chips acf" id="acf"></div>
 <div id="acts"></div>
+</section>
 
+<section class="pane" id="p-weather" role="tabpanel" aria-labelledby="t-weather" hidden>
 <h2>Weather on the drive</h2>
 <p class="hint">The forecast for the hour you’d reach each stop, from Open-Meteo. It updates every time you open the page.</p>
 <div id="wx"></div>
+</section>
 
-<h2>Gas and cost</h2>
-<p class="hint">Set these for your car. They’re saved on this device.</p>
-<div class="grid2"><label class="fld">Miles per gallon<input class="tin" type="number" id="mpg" min="5" max="150" step="1" inputmode="decimal"></label><label class="fld">Gas price ($/gal)<input class="tin" type="number" id="ppg" min="1" max="10" step="0.05" inputmode="decimal"></label><label class="fld">Range on a full tank (mi)<input class="tin" type="number" id="rng" min="50" max="1000" step="10" inputmode="numeric"></label><label class="fld">People splitting gas<input class="tin" type="number" id="ppl" min="1" max="12" step="1" inputmode="numeric"></label></div>
-<div id="fuel"></div>
+<section class="pane" id="p-timeline" role="tabpanel" aria-labelledby="t-timeline" hidden>
+<h2>Along your route</h2>
+<p class="hint" id="tlsub"></p>
+<div class="tlbar"><div class="chips" id="flt"></div></div>
+<div id="list"></div>
+</section>
+
+<section class="pane" id="p-route" role="tabpanel" aria-labelledby="t-route" hidden>
 <h2>Decision points</h2>
+<p class="hint">Each call along the way, with the time and miles it costs or saves compared with the fastest option.</p>
 <div class="decs" id="decs"></div>
 <p class="lanes"><strong>Same road, lane choices:</strong> the Turnpike car and truck lanes, the Express Toll Lanes at White Marsh and the 95 Express Lanes at Springfield all follow the line you picked. Their pins explain when to use them.</p>
+</section>
 
+<section class="pane" id="p-share" role="tabpanel" aria-labelledby="t-share" hidden>
 <h2>Take it with you</h2>
 <div class="gl"><a class="btn pri" id="gLink2" target="_blank" rel="noopener">Google Maps with your stops</a><a class="btn" id="gLink" target="_blank" rel="noopener">Route only</a></div>
 <div class="gl"><button class="btn" type="button" id="share">Share this plan</button><button class="btn" type="button" id="copyTxt">Copy itinerary as text</button></div>
@@ -333,38 +424,39 @@ footer p{max-width:85ch;margin:0 0 8px}
 <h2>On the day</h2>
 <div class="gl"><button class="btn pri" type="button" data-live>Update times from where we are</button></div>
 <p class="hint" style="margin-top:10px">Uses your phone’s location to find you on the route and re-time everything ahead.</p>
-</aside>
+<h2>About this map</h2>
+<div class="about">
+<p>Road lines come from OpenStreetMap routing and follow the actual roads. Miles are measured along the line you pick. Drive times are no-traffic estimates scaled to match Google’s typical NYC to North Charleston time of about 12 hours, so treat differences of a few minutes between options as a tie and follow your app on the day.</p>
+<p>Conditions come from NJ Turnpike Authority, DRBA, DelDOT, MDTA, VDOT, 95 Express Lanes, NCDOT and SCDOT pages, checked December 14, 2026. The Express Lanes check uses the standard Saturday schedule: southbound until 2 PM, then closed until 4 PM while they switch. Holiday schedules can change, so check expresslanes.com before you go.</p>
+<p>Weather from Open-Meteo. Gas cost is an estimate and leaves out tolls.</p>
+<p>Map data © OpenStreetMap contributors. Map tiles by OpenFreeMap. Satellite imagery by Esri.</p>
+</div>
+</section>
+</div>
+</div>
 
 <div class="mapwrap">
 <div id="map" role="region" aria-label="Interactive route map"><div id="mapmsg">Loading map…</div></div>
 <div class="mtools">
 <div class="seg" role="group" aria-label="Map style"><button type="button" data-bm="map" aria-pressed="true">Map</button><button type="button" data-bm="sat" aria-pressed="false">Satellite</button></div>
-<button class="btn" type="button" id="fit">Whole route</button>
-<button class="btn" type="button" id="lyrB" aria-expanded="false" aria-controls="lyr">Layers</button>
-<button class="btn" type="button" data-add aria-pressed="false">+ Stop</button>
-<button class="btn" type="button" data-live>Where are we?</button>
+<div class="seg tools" role="group" aria-label="Map tools">
+<button type="button" id="fit" aria-label="Show the whole route" title="Show the whole route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Whole route</span></button>
+<button type="button" id="lyrB" aria-expanded="false" aria-controls="lyr" aria-label="Layers and theme" title="Layers and theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5z"/><path d="M2 13l10 5.5L22 13"/><path d="M2 17.5 12 23l10-5.5"/></svg><span>Layers</span></button>
+<button type="button" data-add aria-pressed="false" aria-label="Add your own stop" title="Add your own stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><path d="M12 6.5v7M8.5 10h7"/></svg><span>Add stop</span></button>
+<button type="button" data-live aria-label="Where are we? Update times from my location" title="Update times from my location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Where are we?</span></button>
+</div>
 </div>
 <div class="lyr" id="lyr" role="dialog" aria-label="Map layers"></div>
-<div class="legend"><span><i class="l"></i>Your route</span><span><i class="a"></i>Other options (tap to switch)</span></div>
+<details class="legend" id="legend" open><summary>Map key</summary><div class="lg">
+<span><i class="l"></i>Your route</span><span><i class="a"></i>Other options (tap to switch)</span>
+<span><i class="pk food">1</i>Your stops</span><span><i class="pk act"></i>Activity</span><span><i class="pk mine"></i>Your own stop</span>
+<span><i class="pk decision"></i>Decision point</span><span><i class="pk work"></i>Work zone</span><span><i class="pk toll"></i>Toll</span>
+</div></details>
 <div class="toast" id="toast" role="status"></div>
 </div>
 </div>
 
-<section class="tl w" id="tl">
-<h2 class="big">Along your route</h2>
-<p class="sm" id="tlsub"></p>
-<div class="tlbar"><div class="chips" id="flt"></div></div>
-<div id="list"></div>
-</section>
-
 <section id="print" aria-hidden="true"></section>
-
-<footer class="w">
-<p>Road lines come from OpenStreetMap routing and follow the actual roads. Miles are measured along the line you pick. Drive times are no-traffic estimates scaled to match Google’s typical NYC to North Charleston time of about 12 hours, so treat differences of a few minutes between options as a tie and follow your app on the day.</p>
-<p>Conditions come from NJ Turnpike Authority, DRBA, DelDOT, MDTA, VDOT, 95 Express Lanes, NCDOT and SCDOT pages, checked December 14, 2026. The Express Lanes check uses the standard Saturday schedule: southbound until 2 PM, then closed until 4 PM while they switch. Holiday schedules can change, so check expresslanes.com before you go.</p>
-<p>Weather from Open-Meteo. Gas cost is an estimate and leaves out tolls.</p>
-<p>Map data © OpenStreetMap contributors. Map tiles by OpenFreeMap. Satellite imagery by Esri.</p>
-</footer>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -513,7 +605,7 @@ function renderPresets(){
  const base=totals(presetChoice(PRE[0]));let match=null;
  $('#presets').innerHTML=PRE.map(p=>{const c=presetChoice(p),t=totals(c);const on=DEC.every(d=>c[d.id]===ch[d.id]);if(on)match=p;
   return `<button class="pre" type="button" data-pre="${p.id}" aria-pressed="${on}"><b>${p.n}</b><span>${Math.round(t.mi)} mi · ${dur(t.t)}</span></button>`}).join('');
- $('#custom').textContent=match?'':'Custom route: you’ve mixed and matched decisions below.';
+ $('#custom').textContent=match?'':'Custom route: you’ve mixed and matched choices in the Route tab.';
 }
 
 /* ---------- summary ---------- */
@@ -521,9 +613,9 @@ let prevK={};
 function setK(id,v){const el=$(id);if(el.textContent!==String(v)){el.textContent=v;if(prevK[id]!==undefined){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),600)}prevK[id]=v}}
 function renderSummary(){
  const end=R.stops[R.stops.length-1];
- setK('#kMi',Math.round(R.mi));setK('#kT',dur(R.t*fac()));$('#kTL').textContent=pad?`driving, +${pad}% for traffic`:'driving, typical traffic';setK('#kArr','~'+fmt(eta(end)));
+ setK('#kMi',Math.round(R.mi));setK('#kT',dur(R.t*fac()));$('#kTL').textContent=pad?`driving +${pad}%`:'driving';$('#kTL').title=pad?`Includes ${pad}% extra for traffic`:'Typical Saturday traffic';setK('#kArr','~'+fmt(eta(end)));
  setK('#kD',R.stops.filter(s=>has(s,'decision')).length);setK('#kW',R.stops.filter(s=>has(s,'work')).length);setK('#kTo',R.stops.filter(s=>has(s,'toll')).length);
- $('#kArrL').textContent=live?'arrive, from where you are now':'arrive, leaving '+fmt(dep).replace(':00','');
+ $('#kArrL').textContent=live?'arrival from here':'arrival';
  // express lanes
  const sp=R.stops.find(s=>s.id==='spr'),el=$('#elStat');
  let h,c,d;
@@ -771,7 +863,7 @@ async function loadWx(){
  const u='https://api.open-meteo.com/v1/forecast?latitude='+WXP.map(x=>x.p[1].toFixed(2)).join(',')+'&longitude='+WXP.map(x=>x.p[0].toFixed(2)).join(',')+'&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&start_date=2026-12-19&end_date=2026-12-20';
  try{const r=await fetch(u);const j=await r.json();if(!r.ok)throw new Error(j&&j.reason||r.status);const a=Array.isArray(j)?j:[j];if(a.length!==WXP.length)throw new Error('size');wx={st:'ok',d:a.map(x=>x.hourly)}}
  catch(e){wx={st:'err',msg:String(e.message||e)}}
- renderWx();renderList();if(popupId&&popup){const s=R.stops.find(x=>x.id===popupId);if(s)popup.setHTML(popHTML(s))}
+ renderWx();renderTabs();renderList();if(popupId&&popup){const s=R.stops.find(x=>x.id===popupId);if(s)popup.setHTML(popHTML(s))}
 }
 function wxAt(k,f,min){
  if(wx.st!=='ok')return null;let bi=-1,bd=9;WXP.forEach((x,i)=>{if(x.k===k&&Math.abs(x.f-f)<bd){bd=Math.abs(x.f-f);bi=i}});if(bi<0)return null;
@@ -782,12 +874,14 @@ const wxFor=s=>s&&s.seg?wxAt(s.seg,s.f,eta(s)):null;
 const wxTxt=w=>`${Math.round(w.t)}°F, ${(WMO[w.c]||'').toLowerCase()||'n/a'}${w.p>=20?`, ${w.p}% chance of ${w.t<=33?'snow or ice':'rain'}`:''}${w.w>=20?`, wind ${Math.round(w.w)} mph`:''}`;
 function renderWx(){
  const el=$('#wx');
+ wxAlert=false;
  if(wx.st==='load'){el.innerHTML='<p class="hint">Loading the forecast…</p>';return}
  if(wx.st==='err'){el.innerHTML='<div class="stat"><b>Forecast not available right now</b><span>Open-Meteo didn’t respond. It fills in automatically next time you open the page with a connection.</span></div>';return}
  // scan the route hour by hour
  let worst=null,ice=null,fog=null,hi=-99,lo=199;
  for(const k of R.keys){WXP.forEach(x=>{if(x.k!==k)return;const m=R.off[k].mi+x.f*SEG[k].mi,tt=R.off[k].t+x.f*SEG[k].t;const s={m,tt,seg:k,f:x.f};if(passed(s))return;const w=wxAt(k,x.f,eta(s));if(!w)return;
   hi=Math.max(hi,w.t);lo=Math.min(lo,w.t);if(!worst||w.p>worst.w.p)worst={w,s};if(w.t<=33&&w.p>=30&&!ice)ice={w,s};if((w.c===45||w.c===48)&&!fog)fog={w,s}})}
+ wxAlert=!!(ice||fog||(worst&&worst.w.p>=40));
  const near=s=>{let b=null;for(const x of R.stops){if(has(x,'food')||x.dur||x.k[0]==='mine')continue;if(!b||Math.abs(x.m-s.m)<Math.abs(b.m-s.m))b=x}return b?b.n.split(':')[0].split(' (')[0]:'mile '+Math.round(s.m)};
  let h='';
  if(ice)h+=`<div class="stat no wxs"><b>Possible ice near ${near(ice.s)}</b><span>${Math.round(ice.w.t)}°F with a ${ice.w.p}% chance of precipitation around ${fmt(eta(ice.s))}. Bridges freeze first.</span></div>`;
@@ -864,8 +958,40 @@ function renderLayers(){
   `<b>Theme</b><div class="seg" role="group" aria-label="Theme">${['auto','light','dark'].map(t=>`<button type="button" data-theme="${t}" aria-pressed="${prefs.theme===t}">${t==='auto'?'Auto':t==='light'?'Light':'Dark'}</button>`).join('')}</div>`;
 }
 function setAdding(v){adding=v;$('#map').classList.toggle('adding',v);$$('.mtools [data-add]').forEach(b=>b.setAttribute('aria-pressed',v));if(v){if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});toast('Tap the map along your route to drop a stop')}}
-function render(){compute();renderPlan();renderMine();renderActs();renderPresets();renderDecs();renderSummary();renderWx();renderFuel();renderList();updateMap();renderLive()}
+/* ---------- day bar, tabs ---------- */
+const SUNSET=1015;
+function renderDay(){
+ const S=R.stops[0],E=R.stops[R.stops.length-1],t0=eta(S),t1=eta(E),span=Math.max(60,t1-t0),drv=R.t*fac();
+ const X=t=>Math.max(0,Math.min(100,(t-t0)/span*100)).toFixed(2);
+ const ev=[...R.plan.map(p=>({s:p,min:brk?smin[p.sl]:0,c:'food'})),...R.act.map(a=>({s:a,min:a.dur,c:'act'})),...R.mine.map(m=>({s:m,min:brk?m.min:0,c:'mine'}))].filter(x=>x.min>0);
+ let h=`<div class="lbl"><span>${live?'Left':'Leave'} <b>${fmt(t0)}</b></span><span>Home <b>~${fmt(t1)}</b></span></div>`;
+ h+=`<div class="bar" aria-label="Your day from ${fmt(t0)} to ${fmt(t1)}">${SUNSET<t1?`<i class="nt" style="left:${X(SUNSET)}%" title="After sunset (about ${fmt(SUNSET)})"></i>`:''}`;
+ for(const x of ev){const a=eta(x.s),t=esc(`${fmt(a)}: ${untag(x.s.n)}, ${dur(x.min)}`);h+=`<i class="b ${x.c}" style="left:${X(a)}%;width:${(x.min/span*100).toFixed(2)}%" data-go="${x.s.id}" role="button" tabindex="0" title="${t}" aria-label="${t}"></i>`}
+ if(live)h+=`<i class="now" style="left:${X(live.now)}%" title="You are here"></i>`;
+ h+='</div><div class="ticks">';
+ const step=span>660?180:120;for(let t=Math.ceil(t0/step)*step;t<t1;t+=step){const x=+X(t);if(x>8&&x<92)h+=`<span style="left:${x}%">${fmt(t).replace(':00','')}</span>`}
+ const tot=c=>ev.filter(x=>x.c===c).reduce((a,x)=>a+x.min,0),tf=tot('food'),ta=tot('act'),tm=tot('mine');
+ h+=`</div><div class="key"><span><i style="background:#3d6fd6"></i>Driving <b>${dur(drv)}</b></span>${tf?`<span><i style="background:#2ec4b6"></i>Stops <b>${dur(tf)}</b></span>`:''}${ta?`<span><i style="background:#f2c14e"></i>Activities <b>${dur(ta)}</b></span>`:''}${tm?`<span><i style="background:#ec5f9c"></i>Your stops <b>${dur(tm)}</b></span>`:''}${SUNSET<t1?'<span><i style="background:repeating-linear-gradient(135deg,#0a1630 0 3px,#3d6fd6 3px 6px)"></i>After sunset</span>':''}</div>`;
+ $('#day').innerHTML=h;
+}
+let wxAlert=false,tab='plan';
+function renderTabs(){
+ $('#c-stops').textContent=(R.plan.length+R.mine.length)||'';
+ const ce=$('#c-explore');ce.textContent=R.act.length||'';ce.className='cnt'+(R.act.length?' on':'');
+ const cw=$('#c-weather');cw.textContent=wxAlert?'!':'';cw.className='cnt'+(wxAlert?' al':'');cw.title=wxAlert?'Weather alert on your timing':'';
+}
+function showTab(t,user){
+ if(!document.getElementById('p-'+t))t='plan';tab=t;prefs.tab=t;savePrefs();
+ const tbs=$('.tabs');
+ $$('.tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ $$('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);
+ if(!user)return;
+ if(innerWidth>960){const sd=$('#side');if(sd.scrollTop>tbs.offsetTop)sd.scrollTop=tbs.offsetTop}
+ else{const y=tbs.getBoundingClientRect().top;if(y<0)scrollBy(0,y)}
+}
+function render(){compute();renderPlan();renderMine();renderActs();renderPresets();renderDecs();renderSummary();renderWx();renderFuel();renderList();updateMap();renderLive();renderDay();renderTabs()}
 document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){showTab(tb.dataset.tab,true);if(tb.closest('.next'))$('#t-'+tb.dataset.tab).focus({preventScroll:true});return}
  if($('#lyr').classList.contains('on')&&!e.target.closest('#lyr')&&!e.target.closest('#lyrB')){$('#lyr').classList.remove('on');$('#lyrB').setAttribute('aria-expanded','false')}
  if(e.target.closest('#lyrB')){const on=$('#lyr').classList.toggle('on');$('#lyrB').setAttribute('aria-expanded',on);return}
  const th=e.target.closest('[data-theme]');if(th){prefs.theme=th.dataset.theme;savePrefs();applyTheme();renderLayers();if(base==='map')setBase('map',true);return}
@@ -903,10 +1029,15 @@ document.addEventListener('change',e=>{
  if(t.id==='depT'&&t.value){const [h,m]=t.value.split(':').map(Number);dep=Math.round((h*60+m)/5)*5;render();toast(`Leaving at ${fmt(dep)}: home ~${fmt(eta(R.stops[R.stops.length-1]))}`);return}
 });
 document.addEventListener('input',e=>{const t=e.target;if(['mpg','ppg','rng','ppl'].includes(t.id)){const v=+t.value;const lim={mpg:[5,150],ppg:[1,10],rng:[50,1000],ppl:[1,12]}[t.id];if(v>=lim[0]&&v<=lim[1]){prefs.car[t.id]=v;savePrefs();renderFuel()}}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(adding)setAdding(false);$('#lyr').classList.remove('on');$('#lyrB').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{
+ const tb=e.target.closest&&e.target.closest('.tabs [data-tab]');if(tb&&(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End')){const L=$$('.tabs [data-tab]'),i=L.indexOf(tb);const j=e.key==='Home'?0:e.key==='End'?L.length-1:(i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;showTab(L[j].dataset.tab,true);L[j].focus();e.preventDefault();return}
+ const rb=e.target.closest&&e.target.closest('[role=button][data-go]');if(rb&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rb.click();return}
+ if(e.key==='Escape'){if(adding)setAdding(false);$('#lyr').classList.remove('on');$('#lyrB').setAttribute('aria-expanded','false')}});
 window.addEventListener('beforeprint',buildPrint);
 
 renderLayers();
+if(innerWidth<=960)$('#legend').open=false;
+showTab(prefs.tab||'plan');
 render();
 initMap();
 loadWx();
