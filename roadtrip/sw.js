@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r.mode==='navigate'?'./':r,cp))}return res}).catch(()=>caches.match(r.mode==='navigate'?'./':r,{ignoreSearch:true}).then(m=>m||caches.match('./'))));return}
  if(u.hostname==='unpkg.com'||u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})));return}
- if(u.hostname==='upload.wikimedia.org'){
+ if(u.hostname==='upload.wikimedia.org'||u.hostname==='thumb.wikimedia.org'){
   e.respondWith(caches.open(PICS).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){c.put(r,res.clone());clearTimeout(trimP);trimP=setTimeout(()=>trim(PICS,160),4000)}return res}))));return}
  if(u.hostname==='tiles.openfreemap.org'||u.hostname==='server.arcgisonline.com'){
   const tile=/\.(pbf|png|jpe?g|webp)$/.test(u.pathname)||u.pathname.includes('/tile/');
