@@ -684,6 +684,7 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 .aocr a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* Round 8: holiday events you'd reach before they open or after they close */
 .aowin{color:var(--org);font-weight:700}
+.aob .aot>b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1128,7 +1129,7 @@ function gold(s){
  if(s.kind===WB||s.kind===RO){
   if(s.open&&a<s.open){cls='early';txt=`You’d get there around ${fmt(a)}, before it opens at ${fmt(s.open)}. Leave NYC about ${shift(s.open-a)} later to fit it in.`}
   else if(s.close&&a>=s.close){cls='late';txt=`You’d get there around ${fmt(a)}, after it closes at ${fmt(s.close)}. Leave NYC about ${shift(a-(s.close-(s.vis||30)))} earlier to fit it in.`}
-  else{cls='open';const tm=a%1440,dk=tm>=(s.dk||ss+28)||tm<420,du=!dk&&tm>=ss;txt=dk&&s.nt?s.nt.replace('{a}',fmt(a)):`You’d get there around ${fmt(a)}${dk?', after dark':du?', just after sunset':''}. ${s.when||''}`}
+  else{cls='open';const tm=a%1440,dk=tm>=(s.dk||ss+28),dm=tm<450,du=!dk&&tm>=ss;txt=dk&&s.nt?s.nt.replace('{a}',fmt(a)):`You’d get there around ${fmt(a)}${dk?', after dark':dm?', before sunrise':du?', just after sunset':''}. ${s.when||''}`}
   const shut=s.close&&a<s.close&&a>s.close-30?`It closes at ${fmt(s.close)}, so you’d only have a few minutes.`:'';
   return{cls,txt,a,own,shut};
  }
