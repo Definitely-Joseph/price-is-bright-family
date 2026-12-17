@@ -667,6 +667,11 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 
 /* ---- round 6 (Dec 16, late): details ---- */
 .sgl .dkn{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+
+/* ---- round 6b (Dec 17): one-line descriptions on Atlas Obscura places ---- */
+.aop .aods{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.aob .aot>span.aods{margin-top:3px;font-size:13px;line-height:1.4;color:var(--ink2)}
+.aob .aot>span.aom{margin-top:4px}
 </style>
 </head>
 <body>
@@ -740,7 +745,7 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 <section class="aos" id="aos" aria-labelledby="aoT" hidden>
 <h2 id="aoT">Atlas Obscura places</h2>
 <p class="hint" id="aoh"></p>
-<div class="aotools"><div class="chips segc" id="aod" role="group" aria-label="How much time a side trip adds"></div><input type="search" class="tin" id="aoq" placeholder="Search by name, town or state" aria-label="Search every Atlas Obscura place" autocomplete="off"><button type="button" class="btn aofit" data-aofit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Show them all on the map</button></div>
+<div class="aotools"><div class="chips segc" id="aod" role="group" aria-label="How much time a side trip adds"></div><input type="search" class="tin" id="aoq" placeholder="Search by name, town, state or keyword" aria-label="Search every Atlas Obscura place by name, town, state or words in its description" autocomplete="off"><button type="button" class="btn aofit" data-aofit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Show them all on the map</button></div>
 <div id="aolist"></div>
 </section>
 </section>
@@ -783,7 +788,7 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 <p>Activity hours, prices and pet rules were checked on each place’s own site on December 16, 2026. World’s biggest claims come from Guinness, Wikipedia or the place itself, and “billed as” means the claim is the place’s own. Detour times are measured on real roads from the route and back, so “30 min each way” means a round trip of about an hour.</p>
 <p>Weather from Open-Meteo. Gas cost is an estimate and leaves out tolls.</p>
 <p>Photos on the cards are each place’s lead image on Wikipedia, used under free licenses. Tap “Photo: Wikipedia” on a photo to see who took it and its license. A few cards with no Wikipedia photo show the place’s Atlas Obscura photo instead.</p>
-<p id="aoAbout" hidden>Atlas Obscura places are the names, towns and map points from Atlas Obscura’s map of every place in its atlas, taken on December 16, 2026 for the states on the drive (New York City only), plus Georgia and Florida past the end of the drive. Places it marks as closed stay off the map but are still listed, marked closed. Thumbnails load from Atlas Obscura’s site and the write-ups stay there, so tap a place to read about it. How much a side trip adds is the quickest way to leave the route, get there and get back on, compared with staying on the route, worked out with OSRM’s road data and no traffic. Hours and reviews open Google Maps, which has the current ones.</p>
+<p id="aoAbout" hidden>Atlas Obscura places are the names, towns and map points from Atlas Obscura’s map of every place in its atlas, taken on December 16, 2026 for the states on the drive (New York City only), plus Georgia and Florida past the end of the drive. Places it marks as closed stay off the map but are still listed, marked closed. Thumbnails load from Atlas Obscura’s site. Each place’s one-line description is a short summary written for this map, not Atlas Obscura’s text: its full write-ups stay on its site, so tap through to read the whole story. How much a side trip adds is the quickest way to leave the route, get there and get back on, compared with staying on the route, worked out with OSRM’s road data and no traffic. Hours and reviews open Google Maps, which has the current ones.</p>
 <p>Roadside oddities and drive-by sights were checked against each place’s own site, Roadside America and recent news on December 16, 2026.</p>
 <p>Map data © OpenStreetMap contributors. Map tiles by OpenFreeMap. Satellite imagery by Esri.</p>
 </div>
@@ -1164,14 +1169,18 @@ function sgHTML(){
 //  rel = [[segment, leave f, rejoin f, straight-line mi, minutes added, minutes from leaving to the place, road mi], ...]
 //        one per nearby route segment, or [segment, null] when no road reaches the place (islands, ferries)
 //  dark = minutes after midnight on Dec 19 when it gets dark there (end of civil twilight); closed = 1 when Atlas Obscura marks it closed (kept off the map)
+// ao.json d[i] = a one-line description of place i, written for this map (Atlas Obscura's write-ups stay on its site)
 // ao-img.json p[i] = place i's thumbnail on Atlas Obscura's image server (sig|key|ext), loaded from there, never copied
 const AOON=1,AOIMG=1;
-let AO=null,aoSt='idle',aoD=Infinity,aoQ='',aoC=null,aoBound=false,aoG={},aoT=0,aoFont=['Noto Sans Regular'],AOI=null,aoISt='idle',aoSlug=null,aoBB=null;
+let aoHay=[],AO=null,aoSt='idle',aoD=Infinity,aoQ='',aoC=null,aoBound=false,aoG={},aoT=0,aoFont=['Noto Sans Regular'],AOI=null,aoISt='idle',aoSlug=null,aoBB=null;
 const aoOpen=new Set(),AOB=[15,30,60,Infinity],AOO='/rs:fill:200:200:1/g:ce/q:81/sm:1/scp:1/ar:1/',AOS3=['https://atlas-dev.s3.amazonaws.com/uploads/place_images/','https://atlas-dev.s3.amazonaws.com/app_uploads/place_images/'];
 const aoUrl=p=>'https://www.atlasobscura.com/places/'+p[5];
 // every DC place has the town Washington, which the state name already says
 const aoTown=p=>AO.s[p[2]]==='DC'&&/^washington\b/i.test(p[1])?'':p[1];
 const aoCl=p=>p[8]===1;
+const aoDs=i=>AO&&AO.d&&AO.d[i]||'';
+// search ignores case and accents, and every word you type has to match somewhere in the name, town, state or description
+const aoFold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").toLowerCase();
 const aoHM=x=>{x=Math.max(1,Math.round(x));if(x<60)return x+' min';const h=Math.floor(x/60),m=Math.round((x-h*60)/5)*5;return m>=60?(h+1)+' hr':h+' hr'+(m?' '+m+' min':'')};
 const aoMi=d=>d<0.3?'under ¼ mi':d<1?'under a mile':(d<10?d.toFixed(1):Math.round(d).toLocaleString('en-US'))+' mi';
 const aoAddT=x=>x.add<5?'right off the route':'adds '+aoHM(x.add);
@@ -1185,8 +1194,8 @@ async function loadAO(){
  // no data file in this build, or a saved copy opened as a file (which can't fetch it): leave the layer out
  if(!AOON||location.protocol==='file:'){aoSt='err';renderLayers();return}
  aoSt='load';renderAO();
- try{const r=await fetch('ao.json');if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j||j.v!==2||!Array.isArray(j.p)||!Array.isArray(j.k))throw new Error('bad');AO=j;aoSt='ok'}catch(e){aoSt='err';AO=null}
- if(AO){aoSlug=new Map(AO.p.map((p,i)=>[p[5],i]));let a=[180,90,-180,-90];for(const p of AO.p)if(!aoCl(p)){a=[Math.min(a[0],p[4]),Math.min(a[1],p[3]),Math.max(a[2],p[4]),Math.max(a[3],p[3])]}aoBB=[[a[0],a[1]],[a[2],a[3]]]}
+ try{const r=await fetch('ao.json');if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j||j.v!==2||!Array.isArray(j.p)||!Array.isArray(j.k))throw new Error('bad');if(!Array.isArray(j.d))j.d=null;AO=j;aoSt='ok'}catch(e){aoSt='err';AO=null}
+ if(AO){aoSlug=new Map(AO.p.map((p,i)=>[p[5],i]));aoHay=AO.p.map((p,i)=>aoFold(p[0]+' '+p[1]+' '+(SN[AO.s[p[2]]]||'')+' '+aoDs(i)));let a=[180,90,-180,-90];for(const p of AO.p)if(!aoCl(p)){a=[Math.min(a[0],p[4]),Math.min(a[1],p[3]),Math.max(a[2],p[4]),Math.max(a[3],p[3])]}aoBB=[[a[0],a[1]],[a[2],a[3]]]}
  renderLayers();renderAO();if(map&&mapReady){addAO();aoVis()}
  if(AO)setTimeout(loadAOI,400);
 }
@@ -1249,13 +1258,13 @@ function aoRelHTML(i){
   `<div><dt>From the route</dt><dd>${aoMi(x.d)} as the crow flies</dd></div></dl>`;
 }
 function aoHTML(i){
- const p=AO.p[i],x=aoAt(i),st=AO.s[p[2]],img=aoImg(i),tn=aoTown(p),ok=!aoCl(p)&&x&&!x.nr;
- return `<div class="pp aop"><div class="aohd">${img?`<span class="aoph"><img src="${esc(img)}" alt="" width="84" height="84" decoding="async"></span>`:''}<div><p class="aok">${IC.book}Atlas Obscura</p><h3>${esc(p[0])}</h3><div class="meta">${esc(tn)}${tn?', ':''}${SN[st]||st}</div></div></div>`+aoRelHTML(i)+
+ const p=AO.p[i],x=aoAt(i),st=AO.s[p[2]],img=aoImg(i),tn=aoTown(p),ok=!aoCl(p)&&x&&!x.nr,ds=aoDs(i);
+ return `<div class="pp aop"><div class="aohd">${img?`<span class="aoph"><img src="${esc(img)}" alt="" width="84" height="84" decoding="async"></span>`:''}<div><p class="aok">${IC.book}Atlas Obscura</p><h3>${esc(p[0])}</h3><div class="meta">${esc(tn)}${tn?', ':''}${SN[st]||st}</div></div></div>${ds?`<p class="aods">${esc(ds)}</p>`:''}`+aoRelHTML(i)+
   `<div class="lk"><a class="btn pri" target="_blank" rel="noopener" href="${esc(aoUrl(p))}">${IC.book}Read about it on Atlas Obscura</a>`+
   `<a class="btn" target="_blank" rel="noopener" href="${esc(aoHours(p))}">${IC.ext}Hours and reviews</a>`+
   `<a class="btn" target="_blank" rel="noopener" href="${esc(ok?aoDir(x,p):gq(p[3]+','+p[4]))}">${IC.dir}${ok?'Side trip in Google Maps':'Directions'}</a>`+
   `${ok?`<button class="btn add" type="button" data-aoadd="${i}">${IC.plus}Add a stop for it</button>`:''}</div>`+
-  `<p class="aocr">${img?'Photo and write-up: Atlas Obscura. ':''}Drive times assume no traffic. Check hours before you go.</p></div>`;
+  `<p class="aocr">${img?'Photo: Atlas Obscura. ':''}${ds?'Summary written for this map. ':''}Drive times assume no traffic. Check hours before you go.</p></div>`;
 }
 function openAO(i,fly){
  if(!AO||!AO.p[i])return;introEnd();
@@ -1278,25 +1287,25 @@ function aoAdd(i){
 const aoMeta=x=>{const p=AO.p[x.i],tn=aoTown(p),t=tn?esc(tn)+' · ':'';
  if(x.cl)return t+'<span class="aocl">Closed</span>';if(x.nr)return t+'no road there';
  return t+`<span class="aoad${x.add<15?' q':''}">${aoAddT(x)}</span> · mile ${Math.round(x.m)}${passed(x)?' (passed)':' · '+fmt(eta(x))}`};
-const aoItems=X=>`<ul class="aoi">${X.slice(0,1500).map(x=>{const p=AO.p[x.i],img=aoImg(x.i);return `<li${x.cl?' class="cl"':''}><button type="button" class="aob" data-ao="${x.i}"><span class="aoth">${IC.book}${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="48" height="48">`:''}</span><span class="aot"><b>${esc(p[0])}</b><span>${aoMeta(x)}</span></span></button><a class="aol" href="${esc(aoUrl(p))}" target="_blank" rel="noopener" aria-label="${esc(p[0])} on Atlas Obscura (opens in a new tab)">${IC.ext}</a></li>`}).join('')}</ul>${X.length>1500?'<p class="hint">Showing the first 1,500. Search to narrow it down.</p>':''}`;
+const aoItems=X=>`<ul class="aoi">${X.slice(0,1500).map(x=>{const p=AO.p[x.i],img=aoImg(x.i),ds=aoDs(x.i);return `<li${x.cl?' class="cl"':''}><button type="button" class="aob" data-ao="${x.i}"><span class="aoth">${IC.book}${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="48" height="48">`:''}</span><span class="aot"><b>${esc(p[0])}</b>${ds?`<span class="aods">${esc(ds)}</span>`:''}<span class="aom">${aoMeta(x)}</span></span></button><a class="aol" href="${esc(aoUrl(p))}" target="_blank" rel="noopener" aria-label="${esc(p[0])} on Atlas Obscura (opens in a new tab)">${IC.ext}</a></li>`}).join('')}</ul>${X.length>1500?'<p class="hint">Showing the first 1,500. Search to narrow it down.</p>':''}`;
 const aoOrd=(a,b)=>(a.cl||a.nr?1:0)-(b.cl||b.nr?1:0)||(a.m!=null&&b.m!=null?a.m-b.m||a.add-b.add:AO.p[a.i][0].localeCompare(AO.p[b.i][0]));
 function renderAO(){
  const sec=$('#aos');if(!sec)return;
  if(!AO){sec.hidden=aoSt!=='load';if(aoSt==='load'){$('#aoh').textContent='Loading Atlas Obscura places…';$('#aod').innerHTML='';$('#aolist').innerHTML=''}return}
  sec.hidden=false;$('#aoAbout').hidden=false;
- const C=aoRel(),q=aoQ.trim().toLowerCase(),nOpen=C.X.filter(x=>!x.cl).length,nCl=C.X.length-nOpen;
+ const C=aoRel(),q=aoFold(aoQ.trim()).replace(/\s+/g,' '),qw=q?q.split(' '):[],nOpen=C.X.filter(x=>!x.cl).length,nCl=C.X.length-nOpen;
  const L=C.X.filter(x=>{const p=AO.p[x.i];
-  if(q)return (p[0]+' '+p[1]+' '+(SN[AO.s[p[2]]]||'')).toLowerCase().includes(q);
+  if(q){const h=aoHay[x.i]||'';return qw.every(w=>h.includes(w))}
   return aoD===Infinity||(!x.cl&&!x.nr&&x.add<=aoD)});
  $('#aoh').textContent=q?`Searching all ${C.X.length.toLocaleString('en-US')} places, closed ones included.`:
-  aoD===Infinity?`Every place Atlas Obscura lists in the states you drive through (New York City only), plus Georgia and Florida: ${nOpen.toLocaleString('en-US')} open and ${nCl} it marks as closed. Each one shows how much a side trip adds to the route you picked, where you’d leave the route and when, and the drive there, in driving order by state.`:
+  aoD===Infinity?`Every place Atlas Obscura lists in the states you drive through (New York City only), plus Georgia and Florida: ${nOpen.toLocaleString('en-US')} open and ${nCl} it marks as closed. Each one has a one-line description, how much a side trip adds to the route you picked, where you’d leave the route and when, and the drive there, in driving order by state.`:
   `The ${L.length.toLocaleString('en-US')} places that add under ${aoHM(aoD)} to the route you picked, in driving order by state, with where you’d leave the route and when.`;
  $('#aod').innerHTML=AOB.map(b=>`<button class="chip" type="button" data-aod="${b}" aria-pressed="${b===aoD}">${b===Infinity?'All':'Adds under '+aoHM(b)}<small>${(b===Infinity?C.X.length:C.X.filter(x=>!x.cl&&!x.nr&&x.add<=b).length).toLocaleString('en-US')}</small></button>`).join('');
  const by={};for(const x of L){const st=AO.s[AO.p[x.i][2]];(by[st]=by[st]||[]).push(x)}
  const G=AO.s.filter(st=>by[st]).map(st=>[st,by[st].sort(aoOrd)]);aoG={};aoSync(L,q);
  $('#aolist').innerHTML=G.length?G.map(([st,X])=>{aoG[st]=X;const op=!!q||aoOpen.has(st),M=X.filter(x=>x.m!=null),a=M.length?Math.round(M[0].m):null,z=M.length?Math.round(M[M.length-1].m):null,cl=X.filter(x=>x.cl).length;
   return `<details class="aog" data-aog="${st}" ${op?'open':''}><summary><b>${SN[st]||st}</b><small>${X.length.toLocaleString('en-US')} place${X.length>1?'s':''}${cl?` (${cl} closed)`:''}${a==null?'':' · leave at '+(a===z?'mile '+a:'miles '+a+' to '+z)}</small></summary>${op?aoItems(X):''}</details>`}).join('')
-  :`<p class="hint">${q?'No place by that name or town. Try another word.':'Nothing adds that little to this route. Try a longer time.'}</p>`;
+  :`<p class="hint">${q?'Nothing matches all of those words. Try fewer or different ones.':'Nothing adds that little to this route. Try a longer time.'}</p>`;
 }
 $('#aolist').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.aog'))return;const st=d.dataset.aog;if(d.open){aoOpen.add(st);if(!d.querySelector('.aoi')&&aoG[st])d.insertAdjacentHTML('beforeend',aoItems(aoG[st]))}else aoOpen.delete(st)},true);
 $('#aoq').addEventListener('input',e=>{clearTimeout(aoT);aoT=setTimeout(()=>{aoQ=e.target.value;renderAO()},160)});
