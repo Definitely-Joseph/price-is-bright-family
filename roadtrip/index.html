@@ -685,6 +685,26 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 /* Round 8: holiday events you'd reach before they open or after they close */
 .aowin{color:var(--org);font-weight:700}
 .aob .aot>b{color:var(--ink)}
+/* Round 10: the map key doubles as the pin switches */
+.legend{z-index:7}
+.lyr{z-index:8}
+.legend summary small{font-weight:600;color:var(--mut);font-size:12px;white-space:nowrap}
+.legend .lgh{grid-column:1/3;margin:0;font-size:12px;line-height:1.35;color:var(--mut)}
+.legend .lg .full{grid-column:1/3}
+.legend .lg button.lk{display:flex;align-items:center;gap:9px;min-height:26px;margin:-3px -6px;padding:3px 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.legend .lg button.lk:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.legend .lg button.lk:focus-visible{outline:2px solid var(--blu);outline-offset:1px}
+.legend .lg button.lk[aria-pressed="false"]{color:var(--mut)}
+.legend .lg button.lk[aria-pressed="false"] span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.legend .lg button.lk[aria-pressed="false"]>i{opacity:.28;filter:grayscale(1)}
+.legend .pk.fo{width:10px;height:10px;background:var(--tea);border-radius:3px;margin:1px}
+.legend .pk.nt{background:#fff;border:2.5px solid var(--blu);border-radius:50%;box-sizing:border-box}
+.legend .lga,.lyr .lga{grid-column:1/3;display:flex;gap:8px;margin-top:6px}
+.lyr .lga{margin:10px 0 4px}
+.lga button{flex:1;min-height:32px;padding:5px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:600;font-size:12.5px;line-height:1.2;cursor:pointer}
+.lga button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.lga button:disabled{opacity:.45;cursor:default}
+.lga button:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -720,7 +740,7 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 <div class="panel">
 
 <section class="pane" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
-<div class="tip" id="tip" hidden><p><b>How this works</b> Tap any pin for details, tap a dashed line to switch routes, and use Share to send your exact plan. Everything you change is saved on this device.</p><button type="button" class="mini" id="tipX">Got it</button></div>
+<div class="tip" id="tip" hidden><p><b>How this works</b> Tap any pin for details, tap a dashed line to switch routes, tap items in the map key to show or hide them, and use Share to send your exact plan. Everything you change is saved on this device.</p><button type="button" class="mini" id="tipX">Got it</button></div>
 <h2>Route</h2>
 <div class="presets" id="presets"></div>
 <p class="custom" id="custom"></p>
@@ -824,7 +844,7 @@ p.aorl.aocl{display:block;padding:8px 10px;border-radius:9px;font-size:12.5px;te
 </div>
 </div>
 <div class="lyr" id="lyr" role="dialog" aria-label="Map layers"></div>
-<details class="legend" id="legend" open><summary>Map key</summary><div class="lg">
+<details class="legend" id="legend" open><summary><span>Map key<small id="lgN"></small></span></summary><div class="lg" id="lgB">
 <span><i class="l"></i>Your route</span><span><i class="a"></i>Other options (tap to switch)</span>
 <span><i class="pk food">1</i>Your stops</span><span><i class="pk act"></i>Activity</span><span><i class="pk odd"></i>Roadside oddity</span><span><i class="pk mine"></i>Your own stop</span>
 <span><i class="pk big"></i>World’s biggest</span><span><i class="pk decision"></i>Decision point</span><span><i class="pk work"></i>Work zone</span><span><i class="pk toll"></i>Toll</span><span><i class="pk sight"></i>Drive-by sight</span><span><i class="pk ao"></i>Atlas Obscura place</span><span><i class="pk fd"></i>Our find</span>
@@ -1255,7 +1275,7 @@ const aoDark=(a,dk)=>a%1440>=dk||a%1440<420;
 function aoWin(i,at){const X=aoX(i),h=X&&X[6];if(!h||at==null)return null;const dusk=h==='dusk',o=dusk?AO.p[i][7]:h[0],c=dusk?0:h[1];
  if(at<o)return dusk?'before dark, when the lights come on':'before it opens at '+fmt(o);if(c&&at>=c)return 'after it closes at '+fmt(c);return ''}
 let aoShow=null,aoShowSig='';
-function aoFC(){return{type:'FeatureCollection',features:AO.p.flatMap((p,i)=>aoCl(p)||(aoShow&&!aoShow.has(i))?[]:[{type:'Feature',properties:{i,f:aoF(i)?1:0},geometry:{type:'Point',coordinates:[p[4],p[3]]}}])}}
+function aoFC(){return{type:'FeatureCollection',features:AO.p.flatMap((p,i)=>aoCl(p)||(aoShow&&!aoShow.has(i))||!layOn(aoF(i)?'fd':'ao')?[]:[{type:'Feature',properties:{i,f:aoF(i)?1:0},geometry:{type:'Point',coordinates:[p[4],p[3]]}}])}}
 function aoSync(L,q){const sig=(R?R.keys.join():'')+'|'+aoD+'|'+q+'|'+aoSrc;if(sig===aoShowSig)return;aoShowSig=sig;
  aoShow=aoD===Infinity&&!q&&aoSrc==='all'?null:new Set(L.filter(x=>!x.cl&&!x.nr).map(x=>x.i));
  const src=map&&mapReady&&map.getSource('ao');if(src)src.setData(aoFC())}
@@ -1276,8 +1296,10 @@ function addAO(){
   map.on('click','ao-pt',e=>{if(adding)return;openAO(e.features[0].properties.i)});
  }
 }
-function aoVis(){if(!map||!map.getLayer('ao-pt'))return;const v=layOn('ao')?'visible':'none';for(const id of ['ao-cl','ao-n','ao-pt'])map.setLayoutProperty(id,'visibility',v)}
-function aoFit(){if(!map||!aoBB)return;if(!layOn('ao')){prefs.lay.ao=true;renderLayers();aoVis()}closePop();
+let aoLS='';
+function aoVis(){if(!map||!map.getLayer('ao-pt'))return;const a=layOn('ao'),f=layOn('fd')&&AO.nA<AO.p.length,s=a+'|'+f,v=a||f?'visible':'none';for(const id of ['ao-cl','ao-n','ao-pt'])map.setLayoutProperty(id,'visibility',v);
+ if(s!==aoLS){const first=!aoLS;aoLS=s;const src=!first&&map.getSource('ao');if(src)src.setData(aoFC())}}
+function aoFit(){if(!map||!aoBB)return;if(!layOn('ao')||!layOn('fd')){prefs.lay.ao=true;prefs.lay.fd=true;savePrefs();syncLay();aoVis()}closePop();
  if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});map.fitBounds(aoBB,{padding:{top:70,bottom:40,left:40,right:60},duration:900})}
 // Google Maps directions for the side trip: leave the route, the place, back onto the route
 function aoDir(x,p){const a=ptAt(x.k,x.fa),b=ptAt(x.k,x.fb),f=v=>v[1].toFixed(5)+','+v[0].toFixed(5);
@@ -1393,7 +1415,9 @@ let map=null,mapReady=false,markers={},labels=[],popup=null,popupId=null,hoverId
 const dark=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>prefs.theme==='dark'||(prefs.theme!=='light'&&dark.matches);
 const applyTheme=()=>{document.documentElement.style.colorScheme=prefs.theme==='auto'?'light dark':prefs.theme;document.documentElement.classList.toggle('dk',isDark())};applyTheme();dark.addEventListener('change',applyTheme);
-const LAY=[['big','World’s biggest'],['alt','Other route options'],['lab','Route option labels'],['decision','Decision points'],['work','Work zones'],['toll','Tolls'],['note','Route notes'],['food','Food and gas'],['act','Activities'],['odd','Roadside oddities'],['sight','Drive-by sights'],['ao','Places to explore']];
+const LAY=[['alt','Other route options'],['lab','Route option labels'],['plan','Your stops'],['mine','Your own stops'],['act','Activities'],['odd','Roadside oddities'],['big','World’s biggest'],['sight','Drive-by sights'],['food','Food and gas options'],['decision','Decision points'],['work','Work zones'],['toll','Tolls'],['note','Route notes'],['ao','Atlas Obscura places'],['fd','Our finds']];
+const KEYSYM={plan:'<i class="pk food">1</i>',mine:'<i class="pk mine"></i>',act:'<i class="pk act"></i>',odd:'<i class="pk odd"></i>',big:'<i class="pk big"></i>',sight:'<i class="pk sight"></i>',food:'<i class="pk fo"></i>',decision:'<i class="pk decision"></i>',work:'<i class="pk work"></i>',toll:'<i class="pk toll"></i>',note:'<i class="pk nt"></i>',alt:'<i class="a"></i>',ao:'<i class="pk ao"></i>',fd:'<i class="pk fd"></i>'};
+const KEYN={alt:'Other route options (tap a line to switch)'};
 const layOn=k=>prefs.lay[k]!==false;
 let mk2={},meMk=null,adding=false;
 const STY={light:'https://tiles.openfreemap.org/styles/positron',dark:'https://tiles.openfreemap.org/styles/dark'};
@@ -1507,8 +1531,10 @@ function introEnd(){
  if(map){for(const id of ['rv','rv-case','rv-glow'])if(map.getLayer(id))map.removeLayer(id);if(map.getSource('reveal'))map.removeSource('reveal');for(const id of ACTL)if(map.getLayer(id))map.setLayoutProperty(id,'visibility','visible')}
  $$('.pend').forEach(x=>x.classList.remove('pend'));$('#map').classList.remove('intro');
 }
+let layN=null;
 function updateMap(){
  if(!map||!mapReady)return;
+ {const n=[R.mine.length,R.act.length];if(layN){let ch=0;if(n[0]>layN[0]&&!layOn('mine')){prefs.lay.mine=true;ch=1}if(n[1]>layN[1]&&!layOn('plan')){prefs.lay.plan=true;ch=1}if(ch){savePrefs();syncLay()}}layN=n}
  map.getSource('segs').setData(segFC());
  const on=new Map(R.stops.map(s=>[s.id,s]));
  for(const s of DATA.stops){const m=markers[s.id],r=on.get(s.id);const vis=r&&(flt==='all'?(!s.dur||true):(has(r,flt)||has(r,'start')||has(r,'end')));if(s.dur)m.getElement().classList.toggle('on',!!(r&&R.act.includes(r)));
@@ -1517,7 +1543,7 @@ function updateMap(){
  for(const x of labels)x.el.classList.toggle('act',ch[x.l.d]===x.l.o);
  for(const id of ['alt-hit','alt-case','alt'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',layOn('alt')?'visible':'none');
  if(AO&&!map.getSource('ao'))addAO();aoVis();
- for(const s of DATA.stops){const k=s.k[0];if(k==='start'||k==='end')continue;const r=on.get(s.id);const keep=r&&(isPlan(r)||R.act.includes(r));markers[s.id].getElement().classList.toggle('off',!layOn(k)&&!keep)}
+ for(const s of DATA.stops){const k=s.k[0];if(k==='start'||k==='end')continue;const r=on.get(s.id);const keep=r&&(isPlan(r)||R.act.includes(r));markers[s.id].getElement().classList.toggle('off',keep?!layOn('plan'):!layOn(k))}
  for(const id in mk2)if(!R.mine.some(x=>x.id===id)){mk2[id].remove();delete mk2[id]}
  for(const x of R.mine){if(mk2[x.id]){mk2[x.id].setLngLat([x.ll[1],x.ll[0]]);mk2[x.id].getElement().setAttribute('aria-label',mine.find(c=>c.id===x.id).n);continue}
   const id=x.id,el=document.createElement('div');el.className='pin mine';el.innerHTML='<i></i><span class="eta" aria-hidden="true"></span>';el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',mine.find(c=>c.id===id).n);el.title='Drag to move';
@@ -1525,6 +1551,7 @@ function updateMap(){
   const m=new maplibregl.Marker({element:el,draggable:true}).setLngLat([x.ll[1],x.ll[0]]).addTo(map);el.setAttribute('aria-label',mine.find(c=>c.id===id).n);
   m.on('dragend',()=>{const ll=m.getLngLat(),c=mine.find(q=>q.id===id);if(!c)return;const p=locate([ll.lng,ll.lat],R.keys,R.off);if(p.d>20000)toast('Drop it closer to your route');else{c.lat=+p.pt[1].toFixed(5);c.lon=+p.pt[0].toFixed(5);if(/^Stop at mile \d+$/.test(c.n))c.n='Stop at mile '+Math.round(p.m);toast(`Moved to mile ${Math.round(p.m)}`)}render()});
   mk2[id]=m}
+ for(const id in mk2)mk2[id].getElement().classList.toggle('off',!layOn('mine'));
  for(const s of DATA.stops){const r=on.get(s.id),k=s.k[0];let t=null;if(r&&(k==='end'||!passed(r))){if(k==='start'||k==='end'||isPlan(r))t=eta(r);else if(s.dur&&R.act.includes(r))t=eta(r)+(r.off||0)}const el=markers[s.id].getElement();setEta(el,t);if(s.dur)el.style.zIndex=t!=null?2:''}
  for(const x of R.mine)if(mk2[x.id])setEta(mk2[x.id].getElement(),passed(x)?null:eta(x));
  if(introOn&&map.getSource('reveal')){const L=routeLine();map.getSource('reveal').setData(L.f)}
@@ -1699,10 +1726,18 @@ function renderLive(){
 
 /* ---------- layers panel ---------- */
 function renderLayers(){
- $('#lyr').innerHTML='<b>Show on the map</b>'+LAY.filter(([k])=>k!=='ao'||aoSt!=='err').map(([k,n])=>`<label><input type="checkbox" data-lay="${k}" ${layOn(k)?'checked':''}> ${n}</label>`).join('')+
+ $('#lyr').innerHTML='<b>Show on the map</b>'+layList().map(([k,n])=>`<label><input type="checkbox" data-lay="${k}" ${layOn(k)?'checked':''}> ${n}</label>`).join('')+'<div class="lga"><button type="button" data-lyall="1">Show all</button><button type="button" data-lyall="0">Hide all</button></div>'+
   `<b>Theme</b><div class="seg" role="group" aria-label="Theme">${['auto','light','dark'].map(t=>`<button type="button" data-theme="${t}" aria-pressed="${prefs.theme===t}">${t==='auto'?'Auto':t==='light'?'Light':'Dark'}</button>`).join('')}</div>`;
+ renderKey();
 }
-function setAdding(v){adding=v;$('#map').classList.toggle('adding',v);$$('.mtools [data-add]').forEach(b=>b.setAttribute('aria-pressed',v));if(v){if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});toast('Tap the map along your route to drop a stop')}}
+function layList(){return LAY.filter(([k])=>(k!=='ao'&&k!=='fd'||aoSt!=='err')&&(k!=='fd'||!!(AO&&AO.nA<AO.p.length)))}
+function renderKey(){const L=layList().filter(([k])=>KEYSYM[k]);
+ $('#lgB').innerHTML='<p class="lgh">Tap an item to show or hide it on the map.</p><span class="full"><i class="l"></i>Your route</span>'+L.map(([k,n])=>`<button type="button" class="lk${k==='alt'?' full':''}" data-lk="${k}" aria-pressed="${layOn(k)}">${KEYSYM[k]}<span>${KEYN[k]||n}</span></button>`).join('')+
+  '<div class="lga"><button type="button" data-lyall="1">Show all</button><button type="button" data-lyall="0">Hide all</button></div>';syncLay()}
+function syncLay(){const L=layList(),n=L.filter(([k])=>!layOn(k)).length;$$('[data-lk]').forEach(b=>b.setAttribute('aria-pressed',layOn(b.dataset.lk)));$$('#lyr [data-lay]').forEach(c=>c.checked=layOn(c.dataset.lay));
+ $('#lgN').textContent=n?` · ${n} hidden`:'';$$('[data-lyall]').forEach(b=>b.disabled=b.dataset.lyall==='1'?!n:n===L.length)}
+function setLay(k,v){if(k==null){for(const [x] of layList())prefs.lay[x]=v}else prefs.lay[k]=v;savePrefs();syncLay();updateMap()}
+function setAdding(v){adding=v;if(v&&!layOn('mine'))setLay('mine',true);$('#map').classList.toggle('adding',v);$$('.mtools [data-add]').forEach(b=>b.setAttribute('aria-pressed',v));if(v){if(innerWidth<=960)$('.mapwrap').scrollIntoView({behavior:'smooth'});toast('Tap the map along your route to drop a stop')}}
 /* ---------- day bar, tabs ---------- */
 const SUNSET=1015;
 function renderDay(){
@@ -1741,6 +1776,8 @@ document.addEventListener('click',e=>{
  const tb=e.target.closest('[data-tab]');if(tb){showTab(tb.dataset.tab,true);if(tb.closest('.next'))$('#t-'+tb.dataset.tab).focus({preventScroll:true});return}
  if($('#lyr').classList.contains('on')&&!e.target.closest('#lyr')&&!e.target.closest('#lyrB')){$('#lyr').classList.remove('on');$('#lyrB').setAttribute('aria-expanded','false')}
  if(e.target.closest('#lyrB')){const on=$('#lyr').classList.toggle('on');$('#lyrB').setAttribute('aria-expanded',on);return}
+ const lk=e.target.closest('[data-lk]');if(lk){setLay(lk.dataset.lk,!layOn(lk.dataset.lk));return}
+ const la=e.target.closest('[data-lyall]');if(la){const v=la.dataset.lyall==='1';setLay(null,v);toast(v?'Showing everything on the map':'All pins hidden. Tap an item in the map key to bring it back.');return}
  const th=e.target.closest('[data-theme]');if(th){prefs.theme=th.dataset.theme;savePrefs();applyTheme();renderLayers();if(base==='map')setBase('map',true);return}
  const pd=e.target.closest('[data-pad]');if(pd){pad=+pd.dataset.pad;render();toast(pad?`Added ${pad}% to driving time: home ~${fmt(eta(R.stops[R.stops.length-1]))}`:`Typical traffic: home ~${fmt(eta(R.stops[R.stops.length-1]))}`);return}
  if(e.target.closest('[data-add]')){setAdding(!adding);return}
@@ -1804,7 +1841,7 @@ $('#share').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(location.href);toast('Link copied. It opens with your route, times and stops.')}catch{toast('Copy this page’s address to share your plan.')}});
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.matches('[data-lay]')){prefs.lay[t.dataset.lay]=t.checked;savePrefs();updateMap();return}
+ if(t.matches('[data-lay]')){setLay(t.dataset.lay,t.checked);return}
  if(t.matches('[data-smin]')){smin[t.dataset.smin]=+t.value;render();return}
  if(t.matches('[data-mmin]')){const c=mine.find(x=>x.id===t.dataset.mmin);if(c){c.min=+t.value;render()}return}
  if(t.matches('[data-mname]')){const c=mine.find(x=>x.id===t.dataset.mname);if(c){c.n=clean(t.value)||'My stop';render()}return}
