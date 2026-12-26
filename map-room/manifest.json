@@ -1,1 +1,1 @@
-{"name": "The Map Room", "short_name": "Map Room", "start_url": "./", "display": "standalone", "background_color": "#c9dce3", "theme_color": "#ffffff", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "The Map Room", "short_name": "Map Room", "start_url": "./", "display": "standalone", "background_color": "#2b190e", "theme_color": "#1e1008", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
